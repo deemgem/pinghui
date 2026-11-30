@@ -73,6 +73,23 @@
   }
   .about:active{ background:var(--seg-bg); }
 
+  .money-tog{
+    margin-left:auto; margin-right:9px;
+    display:flex; align-items:center; gap:5px;
+    height:30px; padding:0 11px;
+    border:1px solid var(--line-strong); border-radius:999px;
+    background:transparent; color:var(--ink-2);
+    font-family:var(--sans); font-size:13px; font-weight:500; letter-spacing:.06em;
+    cursor:pointer;
+  }
+  .money-tog:active{ background:var(--seg-bg); }
+  .money-tog[hidden]{ display:none; }
+  .money-tog svg{ width:13px; height:13px; opacity:.55; }
+  .wan-u{
+    font-family:var(--sans); font-size:.42em; font-weight:500;
+    letter-spacing:.02em; color:var(--ink-2); margin-left:.14em;
+  }
+
   .ruler{
     flex:0 0 auto; height:14px; margin:8px 0 0;
     background:
@@ -123,7 +140,8 @@
   .unit-cn{ font-size:15px; font-weight:500; letter-spacing:.04em; color:var(--ink); }
   .unit-en{
     font-family:var(--mono); font-size:10.5px; font-weight:400;
-    letter-spacing:.12em; color:var(--ink-3); text-transform:uppercase;
+    letter-spacing:.10em; color:var(--ink-3); text-transform:uppercase;
+    min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
   }
   .area-in{
     margin-left:auto;
@@ -132,7 +150,7 @@
   }
   .area-in[hidden]{ display:none; }
   .area-in input{
-    width:60px; border:0; border-bottom:1px solid var(--line-strong);
+    width:52px; border:0; border-bottom:1px solid var(--line-strong);
     background:transparent; outline:0; padding:0 0 2px;
     font-family:var(--mono); font-size:14px; font-weight:500;
     color:var(--ink); text-align:right;
@@ -206,10 +224,11 @@
     padding:0 2px;
     font-size:14px; letter-spacing:.01em;
     color:var(--ink-2);
-    display:flex; align-items:center; gap:5px; flex-wrap:wrap;
+    display:flex; align-items:center; gap:5px 9px; flex-wrap:wrap;
     line-height:1.6;
   }
   .note b{ font-family:var(--mono); font-weight:500; color:var(--ink); }
+  .note .seg{ display:inline-flex; align-items:baseline; gap:5px; white-space:nowrap; }
   .rate-edit{
     font-family:var(--mono); font-weight:500; font-size:14px;
     color:var(--accent);
@@ -309,6 +328,10 @@
     .ruler{ display:none; }
     .field{ padding-top:11px; padding-bottom:10px; }
   }
+  @media (max-width:379px){
+    .area-in input{ width:46px; }
+    .unit-en{ font-size:9.5px; letter-spacing:.04em; }
+  }
 </style>
 </head>
 <body>
@@ -323,6 +346,13 @@
       </svg>
       <span class="brand-name">坪匯</span>
     </div>
+    <button class="money-tog" id="moneyTog" aria-label="切換金額單位">
+      <span id="moneyTogTxt">單位 元</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 8.5h12.5M14 5l3.5 3.5L14 12"/>
+        <path d="M20 15.5H7.5M10 12l-3.5 3.5L10 19"/>
+      </svg>
+    </button>
     <button class="about" id="aboutBtn" aria-label="關於換算依據">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" width="16" height="16">
         <circle cx="12" cy="12" r="9"/>
@@ -453,6 +483,7 @@
     dirArea: "tw2cn",
     rate: 4.9406,
     sqm: "100",
+    unit: "yuan",
     values: { price: "30000", total: "8000000", area: "68.5" }
   };
 
@@ -474,7 +505,9 @@
     toast: document.getElementById("toast"),
     sheetWrap: document.getElementById("sheetWrap"),
     sheetClose: document.getElementById("sheetClose"),
-    aboutBtn: document.getElementById("aboutBtn")
+    aboutBtn: document.getElementById("aboutBtn"),
+    moneyTog: document.getElementById("moneyTog"),
+    moneyTogTxt: document.getElementById("moneyTogTxt")
   };
 
   function sanitize(raw) {
@@ -504,6 +537,29 @@
     return parts.length > 1 ? whole + "." + parts[1] : whole;
   }
 
+  function isWan() { return state.unit === "wan"; }
+
+  function trimZeros(s) {
+    return s.indexOf(".") === -1 ? s : s.replace(/0+$/, "").replace(/\.$/, "");
+  }
+
+  function money(v) {
+    if (isWan()) return trimZeros(group(v / 10000, 2));
+    return group(v, 0);
+  }
+
+  function wanSuffix() { return isWan() ? " 萬" : ""; }
+
+  function yuanOf(raw) {
+    var n = parse(raw);
+    return isWan() ? n * 10000 : n;
+  }
+
+  function displayOf(yuan) {
+    if (isWan()) return trimZeros((yuan / 10000).toFixed(4));
+    return String(Math.round(yuan));
+  }
+
   function convert(v) {
     if (state.mode === "price") {
       return state.dirPrice === "cn2tw"
@@ -530,53 +586,57 @@
   }
 
   function renderOutput() {
-    var v = parse(el.input.value);
-    var txt, dp = state.mode === "area" ? 2 : 0;
+    var v = state.mode === "area" ? parse(el.input.value) : yuanOf(el.input.value);
+    var txt;
 
     if (state.mode === "total") {
       var sqm = parse(el.areaInput.value);
       var ping = sqm > 0 ? sqm / SQM_PER_PING : 0;
       var twd = v * state.rate;
       var perPing = ping > 0 ? twd / ping : 0;
-      txt = group(twd, 0);
+      txt = money(twd);
       el.subLine.classList.remove("hidden");
       el.subLine.textContent = ping > 0
-        ? "每坪 NT$ " + group(perPing, 0) + "　·　" + group(ping, 2) + " 坪"
+        ? "每坪 NT$ " + money(perPing) + wanSuffix() + "　·　" + group(ping, 2) + " 坪"
         : "請輸入面積";
-    } else {
+    } else if (state.mode === "price") {
       var out = convert(v);
-      txt = group(out, dp);
-      if (state.mode === "price") {
-        el.subLine.classList.remove("hidden");
-        var per = state.dirPrice === "cn2tw" ? out / SQM_PER_PING : out * SQM_PER_PING;
-        el.subLine.textContent = state.dirPrice === "cn2tw"
-          ? "每平方公尺 NT$ " + group(per, 0)
-          : "每坪 ¥ " + group(per, 0);
-      } else {
-        el.subLine.classList.add("hidden");
-      }
+      txt = money(out);
+      el.subLine.classList.remove("hidden");
+      var per = state.dirPrice === "cn2tw" ? out / SQM_PER_PING : out * SQM_PER_PING;
+      el.subLine.textContent = state.dirPrice === "cn2tw"
+        ? "每平方公尺 NT$ " + money(per) + wanSuffix()
+        : "每坪 ¥ " + money(per) + wanSuffix();
+    } else {
+      txt = group(convert(v), 2);
+      el.subLine.classList.add("hidden");
     }
 
-    el.output.textContent = txt;
+    el.output.innerHTML = txt + (isWan() && state.mode !== "area" ? '<span class="wan-u">萬</span>' : "");
     el.output.style.fontSize = txt.length > 11 ? "clamp(19px, 5.6vw, 24px)" : "";
   }
 
   function renderStatic() {
     var p = unitPair();
+    var tag = (state.mode !== "area" && isWan()) ? (state.mode === "total" ? "·萬" : " · 萬") : "";
     el.unitInCn.textContent = p.inU.cn;
-    el.unitInEn.textContent = p.inU.en;
+    el.unitInEn.textContent = p.inU.en + tag;
     el.unitOutCn.textContent = p.outU.cn;
-    el.unitOutEn.textContent = p.outU.en;
+    el.unitOutEn.textContent = p.outU.en + tag;
 
     el.areaWrap.hidden = state.mode !== "total";
     el.swapBtn.hidden = state.mode === "total";
+    el.moneyTog.hidden = state.mode === "area";
+    el.moneyTogTxt.textContent = "單位 " + (isWan() ? "萬元" : "元");
 
     if (state.mode === "area") {
-      el.note.innerHTML = "1 坪 ＝ <b>3.305785</b> ㎡　·　1 ㎡ ＝ <b>0.3025</b> 坪";
+      el.note.innerHTML = state.dirArea === "tw2cn"
+        ? '<span class="seg">1 坪 ＝ <b>3.305785</b> ㎡</span>'
+        : '<span class="seg">1 ㎡ ＝ <b>0.3025</b> 坪</span>';
     } else {
-      el.note.innerHTML = "1 坪 ＝ <b>3.305785</b> ㎡　·　1 CNY ＝ " +
-        '<input class="rate-edit" id="rateEdit" type="number" inputmode="decimal" step="0.01" min="0.01" value="' +
-        state.rate + '" aria-label="匯率"> TWD';
+      el.note.innerHTML = '<span class="seg">1 坪 ＝ <b>3.305785</b> ㎡ ·</span>' +
+        '<span class="seg">1 CNY ＝ <input class="rate-edit" id="rateEdit" type="number" inputmode="decimal" step="0.01" min="0.01" value="' +
+        state.rate + '" aria-label="匯率"> TWD</span>';
       bindRate();
     }
 
@@ -597,17 +657,18 @@
         var o1 = state.dirPrice === "cn2tw"
           ? n * SQM_PER_PING * state.rate
           : n / (SQM_PER_PING * state.rate);
+        var uW = isWan() ? "萬/" : "/";
         if (state.dirPrice === "cn2tw") {
-          inTxt  = "¥ " + group(n, 0) + "<small>/㎡</small>";
-          outTxt = "NT$ " + group(o1, 0) + "<small>/坪</small>";
+          inTxt  = "¥ " + money(n) + "<small>" + uW + "㎡</small>";
+          outTxt = "NT$ " + money(o1) + "<small>" + uW + "坪</small>";
         } else {
-          inTxt  = "NT$ " + group(n, 0) + "<small>/坪</small>";
-          outTxt = "¥ " + group(o1, 0) + "<small>/㎡</small>";
+          inTxt  = "NT$ " + money(n) + "<small>" + uW + "坪</small>";
+          outTxt = "¥ " + money(o1) + "<small>" + uW + "㎡</small>";
         }
       } else if (state.mode === "total") {
         var o2 = n * state.rate;
-        inTxt  = "¥ " + group(n, 0);
-        outTxt = "NT$ " + group(o2, 0);
+        inTxt  = "¥ " + money(n) + wanSuffix();
+        outTxt = "NT$ " + money(o2) + wanSuffix();
       } else {
         var o3 = state.dirArea === "tw2cn" ? n * SQM_PER_PING : n / SQM_PER_PING;
         if (state.dirArea === "tw2cn") {
@@ -623,7 +684,7 @@
       row.className = "row";
       row.innerHTML = '<span class="r-in">' + inTxt + '</span><span class="r-out">' + outTxt + '</span>';
       row.addEventListener("click", function () {
-        el.input.value = pretty(String(n));
+        el.input.value = pretty(state.mode === "area" ? String(n) : displayOf(n));
         state.values[state.mode] = el.input.value;
         renderOutput();
         save();
@@ -700,20 +761,34 @@
 
   el.swapBtn.addEventListener("click", function () {
     if (state.mode === "total") return;
-    var out = convert(parse(el.input.value));
+    var out = convert(state.mode === "area" ? parse(el.input.value) : yuanOf(el.input.value));
     if (state.mode === "price") {
       state.dirPrice = state.dirPrice === "cn2tw" ? "tw2cn" : "cn2tw";
     } else {
       state.dirArea = state.dirArea === "tw2cn" ? "cn2tw" : "tw2cn";
     }
     var next = state.mode === "price" ? Math.round(out) : Math.round(out * 10000) / 10000;
-    state.values[state.mode] = String(next);
+    state.values[state.mode] = state.mode === "area" ? String(next) : displayOf(next);
     renderStatic();
     el.input.value = pretty(state.values[state.mode]);
     renderOutput();
     var svg = el.swapBtn.querySelector("svg");
     svg.style.transform = svg.style.transform === "rotate(180deg)" ? "rotate(0deg)" : "rotate(180deg)";
     save();
+  });
+
+  el.moneyTog.addEventListener("click", function () {
+    var wasWan = isWan();
+    var yuanPrice = yuanOf(state.values.price);
+    var yuanTotal = yuanOf(state.values.total);
+    state.unit = wasWan ? "yuan" : "wan";
+    state.values.price = displayOf(yuanPrice);
+    state.values.total = displayOf(yuanTotal);
+    renderStatic();
+    el.input.value = pretty(state.values[state.mode]);
+    renderOutput();
+    save();
+    toast(wasWan ? "金額改用元" : "金額改用萬元");
   });
 
   el.copyBtn.addEventListener("click", function () {
@@ -764,7 +839,7 @@
     try {
       localStorage.setItem(KEY, JSON.stringify({
         mode: state.mode, dirPrice: state.dirPrice, dirArea: state.dirArea,
-        rate: state.rate, sqm: state.sqm, values: state.values
+        rate: state.rate, sqm: state.sqm, unit: state.unit, values: state.values
       }));
     } catch (e) {}
   }
@@ -779,6 +854,7 @@
       state.dirArea = o.dirArea === "cn2tw" ? "cn2tw" : "tw2cn";
       if (typeof o.rate === "number" && o.rate > 0) state.rate = o.rate;
       state.sqm = String(o.sqm || state.sqm);
+      state.unit = o.unit === "wan" ? "wan" : "yuan";
       state.values.price = String(o.values.price || state.values.price);
       state.values.total = String(o.values.total || state.values.total);
       state.values.area  = String(o.values.area  || state.values.area);
