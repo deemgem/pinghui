@@ -217,6 +217,7 @@
     white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
   }
   .sub.hidden{ display:none; }
+  .sub.strong{ color:var(--ink); font-weight:600; }
 
   .note{
     flex:0 0 auto;
@@ -596,6 +597,7 @@
       var perPing = ping > 0 ? twd / ping : 0;
       txt = money(twd);
       el.subLine.classList.remove("hidden");
+      el.subLine.classList.add("strong");
       el.subLine.textContent = ping > 0
         ? "每坪 NT$ " + money(perPing) + wanSuffix() + "　·　" + group(ping, 2) + " 坪"
         : "請輸入面積";
@@ -603,6 +605,7 @@
       var out = convert(v);
       txt = money(out);
       el.subLine.classList.remove("hidden");
+      el.subLine.classList.remove("strong");
       var per = state.dirPrice === "cn2tw" ? out / SQM_PER_PING : out * SQM_PER_PING;
       el.subLine.textContent = state.dirPrice === "cn2tw"
         ? "每平方公尺 NT$ " + money(per) + wanSuffix()
