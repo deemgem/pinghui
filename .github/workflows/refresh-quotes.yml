@@ -1,0 +1,40 @@
+name: Refresh quote snapshot
+
+on:
+  schedule:
+    # About every 15 minutes (GitHub may delay scheduled runs, especially at busy times).
+    - cron: "*/15 * * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-quote-snapshot
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch quotes from public sources
+        # fetch_quotes.py lives at stockbook/scripts/ and sets ROOT to that
+        # script's parent, so it reads stockbook/holdings.json and writes
+        # stockbook/quotes.json even when the job's working directory is the repo root.
+        run: python3 stockbook/scripts/fetch_quotes.py
+      - name: Commit snapshot if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add stockbook/quotes.json
+          if git diff --cached --quiet; then
+            echo "stockbook/quotes.json unchanged"
+            exit 0
+          fi
+          git commit -m "Refresh quote snapshot $(date -u -d '+8 hours' '+%Y-%m-%d %H:%M') (UTC+8)"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push
