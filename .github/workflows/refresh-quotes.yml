@@ -26,15 +26,19 @@ jobs:
         # script's parent, so it reads stockbook/holdings.json and writes
         # stockbook/quotes.json even when the job's working directory is the repo root.
         run: python3 stockbook/scripts/fetch_quotes.py
+      - name: Append one asset snapshot for this Taipei date
+        # Replaces only today's row in asset_history.json. Older dates stay as
+        # the last run of that day. Does not overwrite quotes.json.
+        run: python3 stockbook/scripts/asset_snapshot.py
       - name: Commit snapshot if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add stockbook/quotes.json
+          git add stockbook/quotes.json stockbook/asset_history.json
           if git diff --cached --quiet; then
-            echo "stockbook/quotes.json unchanged"
+            echo "stockbook/quotes.json and asset_history.json unchanged"
             exit 0
           fi
-          git commit -m "Refresh quote snapshot $(date -u -d '+8 hours' '+%Y-%m-%d %H:%M') (UTC+8)"
+          git commit -m "Refresh quotes and daily asset snapshot $(date -u -d '+8 hours' '+%Y-%m-%d %H:%M') (UTC+8)"
           git pull --rebase origin "${GITHUB_REF_NAME}"
           git push
