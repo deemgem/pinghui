@@ -180,6 +180,65 @@ class AttributionTests(unittest.TestCase):
         self.assertGreater(history["changes"][0]["price_twd"], 0)
 
 
+class SaleTests(unittest.TestCase):
+    def _book(self):
+        h = _holdings()
+        for lot in h["lots"]:
+            if lot["ticker"] == "2412":
+                lot["shares"] = 3000
+        h["realized"] = [{
+            "ticker": "2412",
+            "name": "中華電信",
+            "kind": "sell",
+            "sell_date": "2026-12-15",
+            "sell_price": 171.5,
+            "shares": 1000,
+            "net_proceeds": 170742,
+            "settlement_date": "2026-12-17",
+            "currency": "TWD",
+        }]
+        return h
+
+    def _at(self, when, price):
+        q = _quotes(price=price)
+        q["generated_at"] = when
+        q["tw"]["quotes"]["2412"]["price"] = price
+        return q
+
+    def _qty(self, snap):
+        return [row["qty"] for row in snap["lines"] if row["k"] == "tw:2412"][0]
+
+    def _recv(self, snap):
+        rows = [row for row in snap["lines"] if row["k"] == "cash:recv:2412:2026-12-15"]
+        return rows[0]["qty"] if rows else None
+
+    def test_sale_is_cash_flow_and_proceeds_stay_until_settlement(self):
+        h = self._book()
+        before = A.build_snapshot(h, self._at("2026-12-13 07:17", 170))
+        same_morning = A.build_snapshot(h, self._at("2026-12-15 08:00", 171))
+        after_close = A.build_snapshot(h, self._at("2026-12-15 16:37", 172))
+        settled = A.build_snapshot(h, self._at("2026-12-17 23:28", 173))
+        self.assertEqual(self._qty(before), 4000)
+        self.assertIsNone(self._recv(before))
+        self.assertEqual(self._qty(same_morning), 4000)
+        self.assertIsNone(self._recv(same_morning))
+        morning_note = [row["note"] for row in same_morning["lines"] if row["k"] == "tw:2412"][0]
+        self.assertIn("開盤前", morning_note)
+        self.assertEqual(self._qty(after_close), 3000)
+        self.assertEqual(self._recv(after_close), 170742)
+        self.assertIn("收盤", [row["note"] for row in after_close["lines"] if row["k"] == "tw:2412"][0])
+        self.assertEqual(self._qty(settled), 3000)
+        self.assertIsNone(self._recv(settled))
+        self.assertTrue(any("2412" in row["title"] and "資金進出" in row["detail"] for row in settled["omitted"]))
+        change = A.diff_days(before, after_close)
+        self.assertAlmostEqual(change["price_twd"], 4000 * (172 - 170), delta=1)
+        self.assertAlmostEqual(change["flow_twd"], 170742 - 1000 * 172, delta=2)
+        parts = change["price_twd"] + change["fx_twd"] + change["flow_twd"] + change["gap_twd"]
+        self.assertEqual(parts, change["change_twd"])
+        # The 1,000 shares are not marked as a price loss of their whole value.
+        self.assertGreater(change["change_twd"], -5000)
+
+
 class RepoDataTests(unittest.TestCase):
     def test_recorded_holdings_are_not_rewritten(self):
         path = ROOT / "holdings.json"
@@ -191,11 +250,13 @@ class RepoDataTests(unittest.TestCase):
         snap = A.build_snapshot(holdings, quotes)
         self.assertEqual(path.read_bytes(), before)
         by_key = {row["k"]: row for row in snap["lines"]}
-        self.assertEqual(by_key["tw:2412"]["qty"], 4000)
+        self.assertEqual(by_key["tw:2412"]["qty"], 3000)
+        self.assertNotIn("cash:recv:2412:2026-12-15", by_key)
         tw_shares = {}
         for lot in holdings["lots"]:
             tw_shares[lot["ticker"]] = tw_shares.get(lot["ticker"], 0) + lot["shares"]
-        self.assertEqual(tw_shares["2412"], 4000)
+        self.assertEqual(tw_shares["2412"], 3000)
+        self.assertTrue(any("2412" in row["title"] and row.get("prominent") for row in snap["omitted"]))
         self.assertEqual(by_key["tw:8926"]["qty"], 423)
         self.assertEqual(by_key["cash:native:cmb-cny-repo-204091"]["status"], "estimated")
         self.assertTrue(any(row["title"].startswith("#4") or "20265101" in row["title"] for row in snap["omitted"]))
@@ -210,7 +271,7 @@ class RepoDataTests(unittest.TestCase):
                 line["twd"] = A._round(line["qty"] * line["price"] * line["fx"])
         bumped["total_twd"] = A._sum_twd(bumped["lines"])
         change = A.diff_days(snap, bumped)
-        parts = change["price_twd"] + change["fx_twd"] + change["flow_twd"] + change["gap_twd"]
+        parts = round(change["price_twd"] + change["fx_twd"] + change["flow_twd"] + change["gap_twd"], 2)
         self.assertEqual(parts, change["change_twd"])
         self.assertLess(abs(change["rounding_twd"]), 1)
         self.assertGreater(change["price_twd"], 0)
@@ -229,7 +290,22 @@ class RepoDataTests(unittest.TestCase):
             self.assertAlmostEqual(parts, change["change_twd"], places=2)
         latest = hist["days"][-1]
         row = [line for line in latest["lines"] if line["k"] == "tw:2412"][0]
-        self.assertEqual(row["qty"], 4000)
+        self.assertEqual(row["qty"], 3000)
+        by_date = {day["date"]: day for day in hist["days"]}
+
+        def qty(day):
+            return [line["qty"] for line in day["lines"] if line["k"] == "tw:2412"][0]
+
+        def receivable(day):
+            rows = [line for line in day["lines"] if line["k"] == "cash:recv:2412:2026-12-15"]
+            return rows[0]["qty"] if rows else None
+
+        self.assertEqual(qty(by_date["2026-12-13"]), 4000)
+        self.assertEqual(qty(by_date["2026-12-15"]), 3000)
+        self.assertEqual(receivable(by_date["2026-12-15"]), 170742)
+        self.assertEqual(receivable(by_date["2026-12-16"]), 170742)
+        self.assertIsNone(receivable(by_date["2026-12-17"]))
+        self.assertEqual(qty(by_date["2026-12-18"]), 3000)
 
 
 if __name__ == "__main__":

@@ -374,12 +374,161 @@ def _sum_twd(lines):
     return _round(total)
 
 
+TW_OPEN = "09:00"
+TW_CLOSE = "13:30"
+
+
+def _hm(as_of):
+    text = str(as_of or "")
+    if len(text) >= 16 and text[10] == " ":
+        return text[11:16]
+    return ""
+
+
+def _net_proceeds(sale):
+    net = _num(sale.get("net_proceeds"))
+    if net is not None:
+        return net
+    proceeds = _num(sale.get("proceeds"))
+    if proceeds is None:
+        price = _num(sale.get("sell_price"))
+        shares = _num(sale.get("shares"))
+        if price is not None and shares is not None:
+            proceeds = price * shares
+    if proceeds is None:
+        return None
+    fee = _num(sale.get("sell_fee")) or 0.0
+    tax = _num(sale.get("tax")) or 0.0
+    return proceeds - fee - tax
+
+
+def _still_held(sell_date, snap_date, hm):
+    """Whether shares sold on sell_date were still in the book at this snapshot.
+
+    Realized sells store a date and no clock time. A snapshot after the Taiwan
+    cash close is treated as after the sale; one before the open is treated as
+    before it. A snapshot during the session cannot be ordered, so the shares
+    stay in the position and the note says why.
+    """
+    if sell_date > snap_date:
+        return True, ""
+    if sell_date < snap_date:
+        return False, ""
+    if hm and hm > TW_CLOSE:
+        return False, "賣出日只有日期、沒有成交時間。快照在台股收盤（13:30）之後，依當日已賣出計。"
+    if hm and hm < TW_OPEN:
+        return True, "賣出日只有日期、沒有成交時間。快照在開盤前，賣出的股數仍算在持股裡。"
+    return True, "賣出日只有日期、沒有成交時間，快照又落在盤中，無法確定是否已成交。賣出的股數先仍算在持股裡。"
+
+
+def _settled(settlement, snap_date, hm):
+    if not settlement:
+        return False, ""
+    if snap_date > settlement:
+        return True, ""
+    if snap_date < settlement:
+        return False, ""
+    if hm and hm > TW_CLOSE:
+        return True, "交割日只有日期。快照在當日收盤後，依款項已交割計。"
+    return False, "交割日只有日期，快照還在當天收盤前，應收付先留在合計。"
+
+
+def _append_note(row, text):
+    text = (text or "").strip()
+    if not text:
+        return
+    prev = (row.get("note") or "").strip()
+    row["note"] = (prev + " " + text).strip() if prev else text
+
+
+def apply_realized_sales(holdings, quotes, lines, omitted, snap_date, as_of, rates):
+    """Put recorded sells on the correct side of this snapshot.
+
+    holdings lots are the position after every recorded sale. Snapshots before
+    the sell date still held those shares. Removing them is 資金進出: the
+    shares leave at that snapshot's price, and net proceeds stay as a
+    receivable until settlement. After settlement the file has no Taiwan
+    broker-cash balance, so the proceeds are listed as omitted instead of
+    being turned into a price loss.
+    """
+    hm = _hm(as_of)
+    by_key = {row["k"]: row for row in lines}
+    for sale in (holdings or {}).get("realized") or []:
+        if str(sale.get("kind") or "sell") != "sell":
+            continue
+        if str(sale.get("currency") or "TWD").upper() != "TWD":
+            continue
+        ticker = str(sale.get("ticker") or "").strip()
+        shares = _num(sale.get("shares"))
+        sell_date = str(sale.get("sell_date") or "")
+        if not ticker or shares is None or shares <= 0 or not sell_date:
+            continue
+        name = sale.get("name") or ticker
+        held, timing = _still_held(sell_date, snap_date, hm)
+        key = "tw:" + ticker
+        if held:
+            row = by_key.get(key)
+            if row is None:
+                quote = _quote_map(quotes, "tw").get(ticker)
+                row = _position(key, "台股", ticker, name, shares, quote, rates.get("TWD"))
+                lines.append(row)
+                by_key[key] = row
+            else:
+                row["qty"] = _round(float(row["qty"]) + shares, 8)
+                if row.get("price") is not None and row.get("fx") is not None and row.get("status") != "unpriced":
+                    row["twd"] = _round(row["qty"] * row["price"] * row["fx"])
+            _append_note(row, "這筆快照在賣出日之前，股數含尚未賣出的 " + _qty_text(shares) + " 股。" + timing)
+            continue
+        row = by_key.get(key)
+        if row is not None:
+            _append_note(row, timing)
+        net = _net_proceeds(sale)
+        title = ticker + " " + name + " 賣出應收付"
+        if net is None:
+            omitted.append(_omit(title, "賣出日已過，但沒有應收付金額，這筆款項不計入。" + timing, prominent=True))
+            continue
+        settlement = str(sale.get("settlement_date") or "")
+        if not settlement:
+            omitted.append(_omit(
+                title,
+                "賣出應收付沒有交割日，不把這筆款項留在合計。" + timing,
+                net, "TWD", True,
+            ))
+            continue
+        settled, settle_note = _settled(settlement, snap_date, hm)
+        if settled:
+            omitted.append(_omit(
+                title,
+                "交割日 " + settlement + " 已過。應收付 " + format(net, ",.0f")
+                + " 台幣沒有對應的台股帳戶現金餘額，不留在合計。從合計移出是資金進出，不是投資虧損。"
+                + settle_note,
+                net, "TWD", True,
+            ))
+            continue
+        note = (
+            "賣出應收付 " + format(net, ",.0f") + " 台幣，交割日 " + settlement
+            + "。股數減少換成這筆應收，算資金進出，不是股價虧損。" + timing
+        )
+        lines.append(_cash_line(
+            "cash:recv:" + ticker + ":" + sell_date,
+            "台股",
+            title,
+            net,
+            "TWD",
+            rates.get("TWD") or 1.0,
+            "included",
+            "receivable",
+            note.strip(),
+        ))
+    return lines, omitted
+
+
 def build_snapshot(holdings, quotes, origin="quote_snapshot"):
     date, as_of = snapshot_stamp(quotes)
     rates = fx_rates(quotes)
     stocks, quote_stale = stock_lines(holdings, quotes, rates)
     cash, omitted = cash_lines(holdings, date, rates)
-    lines = stocks + cash
+    lines, omitted = apply_realized_sales(holdings, quotes, stocks + cash, omitted, date, as_of, rates)
     lines.sort(key=lambda row: row["k"])
     omitted.sort(key=lambda row: (not row.get("prominent"), row["title"]))
     gaps = [row["market"] + " " + row["name"] for row in lines if row["status"] == "unpriced"]
@@ -431,8 +580,22 @@ def diff_days(prev, cur):
         if va is None and vb is None:
             continue
         if va is None or vb is None:
-            gap += _part(vb) - _part(va)
-            continue
+            absent = a if va is None else b
+            # A line with no price is a quote gap. A line that is simply not in
+            # the other snapshot is a quantity change (a buy, a sale, or cash
+            # arriving), so it belongs in 資金進出.
+            if absent is not None and (absent.get("status") == "unpriced" or _num(absent.get("price")) is None):
+                gap += _part(vb) - _part(va)
+                continue
+            source = b if vb is not None else a
+            if a is None:
+                a = dict(source)
+                a["qty"] = 0
+            if b is None:
+                b = dict(source)
+                b["qty"] = 0
+            va = _raw(a)
+            vb = _raw(b)
         q0 = float(a["qty"])
         q1 = float(b["qty"])
         p0 = float(a["price"])
@@ -457,10 +620,14 @@ def diff_days(prev, cur):
                 "flow_twd": _round(fl),
             })
         if abs(q1 - q0) > 1e-6:
+            if sample.get("flag") == "receivable":
+                detail = "應收付 " + _qty_text(q0) + " → " + _qty_text(q1) + " 台幣，算資金進出，不是股價損益。"
+            else:
+                detail = "數量 " + _qty_text(q0) + " → " + _qty_text(q1) + "，按較新的價格與匯率計入資金進出，不算投資損益。"
             flow_items.append({
                 "name": (sample.get("market") or "") + " " + (sample.get("name") or key),
                 "twd": _round(fl),
-                "detail": "數量 " + _qty_text(q0) + " → " + _qty_text(q1) + "，按較新的價格與匯率計入資金進出，不算投資損益。",
+                "detail": detail,
             })
     prev_total = _num(prev.get("total_twd")) or 0.0
     cur_total = _num(cur.get("total_twd")) or 0.0
