@@ -113,6 +113,42 @@ details.native-int-note summary{cursor:pointer;font-weight:700;color:#ddd}
 #divmode .pill{border:1px solid #5A5A5A}
 #divmode .pill.on{background:#fff;color:#7A1F35;border-color:#fff}
 .act-sum{color:#9A9A9A;font-size:12px;font-weight:500}
+.da{margin:10px;padding:14px 14px 16px;border:2px solid #7A1F35;background:#14080C;border-radius:12px}
+.da-title{font-size:13px;font-weight:800;letter-spacing:.08em;color:#E8D0D6}
+.da-hero{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:6px 0 2px}
+.da-amt{font-size:34px;font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums}
+.da-pct{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}
+.da-sub{color:#c8c8c8;font-size:13px;line-height:1.5}
+.da-rule{color:#9A9A9A;font-size:12px;margin-top:2px}
+.da-split{margin-top:10px}
+.da-split div{display:flex;justify-content:space-between;gap:12px;font-size:16px;font-weight:700;line-height:1.45;font-variant-numeric:tabular-nums;padding:5px 0;border-bottom:1px solid #3A3A3A}
+.da-hint{color:#9A9A9A;font-size:12px;line-height:1.55;padding:8px 0 0}
+.da-chart{margin-top:8px}
+.da-chart svg{display:block;width:100%;height:auto}
+.da-legend{display:flex;flex-wrap:wrap;gap:8px 14px;color:#9A9A9A;font-size:11px;margin-top:4px}
+.da-sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.da-days{margin-top:6px}
+.da-day{display:flex;justify-content:space-between;gap:8px;font-size:13px;font-variant-numeric:tabular-nums;padding:3px 0;color:#ddd}
+.da-movers{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.da-mv h3{margin:0 0 4px;font-size:13px;color:#9A9A9A;font-weight:700}
+.da-row{display:flex;justify-content:space-between;gap:8px;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;padding:3px 0}
+.da-nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.da-meta{color:#9A9A9A;font-size:11px;font-weight:500}
+.da-cover{margin-top:12px;padding-top:8px;border-top:1px solid #3A3A3A;font-size:13px;line-height:1.55;color:#ddd}
+.da-cover b{color:#fff}
+.da-est{margin-top:8px;padding:8px 10px;background:rgba(0,0,0,.28);border-left:4px solid #FFD36A;color:#FFE9B0;font-size:13px;line-height:1.45}
+.da-est-item{padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.da-est-item:last-child{border-bottom:0}
+.da-est-top{display:flex;justify-content:space-between;gap:8px;font-weight:700;color:#fff}
+.da-est-note{color:#E6D3A1;font-size:12px;font-weight:500;margin-top:2px}
+.da details{margin-top:8px;color:#c8c8c8;font-size:12px;line-height:1.55}
+.da summary{cursor:pointer;font-weight:700;color:#ddd}
+@media (max-width:420px){
+  .da{margin:8px;padding:12px}
+  .da-amt{font-size:28px}
+  .da-pct{font-size:18px}
+  .da-movers{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
@@ -134,6 +170,10 @@ details.native-int-note summary{cursor:pointer;font-weight:700;color:#ddd}
   <div id="chip-row"><button type="button" id="chip">排序：損益從小到大 <span id="chip-x" aria-label="重設排序">×</span></button></div>
 </div>
 <div id="err"></div>
+<div id="daily-asset" class="da" aria-live="polite">
+  <div class="da-title">每天資產變化</div>
+  <div class="da-sub">正在讀取每日資產紀錄…</div>
+</div>
 <div id="main">
   <div id="overview">
     <div><div class="mlab">持有成本</div><div class="mval">待填</div></div>
@@ -2812,8 +2852,259 @@ function renderUSActivity(){
   }
   return html;
 }
+function daEsc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function daWan(n, signed){
+  if(n==null||!isFinite(Number(n)))return "待填";
+  var x=Number(n)/10000, ax=Math.abs(x);
+  if(signed && ax<0.005)return "0萬";
+  var s=ax.toFixed(2), p=s.split(".");
+  p[0]=Number(p[0]).toLocaleString("zh-TW");
+  var body=p[0]+"."+p[1]+"萬";
+  if(signed)return (x>0?"+":(x<0?"-":""))+body;
+  return (x<0?"-":"")+body;
+}
+function daPct(r){
+  if(r==null||!isFinite(Number(r)))return "";
+  var p=Number(r)*100;
+  if(Math.abs(p)<0.005)return "0%";
+  return (p>0?"+":"-")+Math.abs(p).toFixed(2)+"%";
+}
+function daTone(n){if(n==null||!isFinite(Number(n))||Math.abs(Number(n))<0.5)return "gray";return Number(n)>0?"red":"green"}
+function daAxis(n){var x=Number(n)/10000;return x.toLocaleString("zh-TW",{minimumFractionDigits:1,maximumFractionDigits:1})}
+function daDay(s){
+  var p=String(s||"").split("-");
+  if(p.length<3)return s||"";
+  return Number(p[1])+"/"+Number(p[2]);
+}
+function daUtc(s){
+  var p=String(s||"").split("-");
+  if(p.length<3)return null;
+  return Date.UTC(Number(p[0]), Number(p[1])-1, Number(p[2]));
+}
+function daMissing(days){
+  var out=[], i, a, b, t, d;
+  for(i=1;i<days.length;i++){
+    a=daUtc(days[i-1].date); b=daUtc(days[i].date);
+    if(a==null||b==null)continue;
+    for(t=a+86400000;t<b;t+=86400000){
+      d=new Date(t);
+      out.push((d.getUTCMonth()+1)+"/"+(d.getUTCDate()));
+    }
+  }
+  return out;
+}
+function daFxTwd(day, amount, ccy){
+  if(amount==null||!isFinite(Number(amount)))return null;
+  if(!ccy||ccy==="TWD")return Number(amount);
+  var fx=day&&day.fx?day.fx[ccy]:null;
+  if(!(fx>0))return null;
+  return Number(amount)*fx;
+}
+function daChart(view){
+  var n=view.length;
+  if(n<2)return "<div class='da-hint'>目前只有一筆紀錄，第二天開始才畫得出變化。曲線不會補造更早的日子。</div>";
+  var W=360, H=188, L=36, R=58, T=14, B=26, iw=W-L-R, ih=H-T-B, i;
+  var totals=[], chs=[];
+  for(i=0;i<n;i++){
+    totals.push(Number(view[i].day.total_twd)||0);
+    chs.push(view[i].change?Number(view[i].change.change_twd)||0:null);
+  }
+  var tmin=totals[0], tmax=totals[0], cmin=0, cmax=0;
+  for(i=0;i<n;i++){if(totals[i]<tmin)tmin=totals[i];if(totals[i]>tmax)tmax=totals[i];}
+  var dataMin=tmin, dataMax=tmax;
+  if(tmax-tmin<1){tmin-=1;tmax+=1}
+  var tspan=tmax-tmin; tmin-=tspan*0.12; tmax+=tspan*0.12;
+  for(i=0;i<n;i++){if(chs[i]==null)continue;if(chs[i]<cmin)cmin=chs[i];if(chs[i]>cmax)cmax=chs[i];}
+  if(cmax===cmin){cmax=1;cmin=-1}
+  var cspan=cmax-cmin; cmin-=cspan*0.18; cmax+=cspan*0.18;
+  function yOf(val, vmin, vmax){return T+(vmax-val)/(vmax-vmin)*ih}
+  var slot=iw/n, html="", y0=yOf(0, cmin, cmax);
+  html+="<svg class='da-svg' viewBox='0 0 "+W+" "+H+"' role='img' aria-label='最近 "+n+" 個紀錄日的總資產與每日變化'>";
+  html+="<line x1='"+L+"' y1='"+y0.toFixed(1)+"' x2='"+(W-R)+"' y2='"+y0.toFixed(1)+"' stroke='#5A5A5A' stroke-width='1'/>";
+  html+="<text x='"+(L-4)+"' y='"+(y0+3).toFixed(1)+"' text-anchor='end' fill='#9A9A9A' font-size='9'>0</text>";
+  var pts=[];
+  for(i=0;i<n;i++){
+    var cx=L+slot*(i+0.5), bw=Math.max(3, slot*0.42);
+    if(chs[i]!=null && i>0){
+      var y1=yOf(chs[i], cmin, cmax), top=Math.min(y0, y1), h=Math.max(1, Math.abs(y1-y0));
+      var fill=chs[i]>=0?"#F04444":"#16A34A";
+      var tip=daDay(view[i].day.date)+" 總資產 "+daWan(view[i].day.total_twd)+"，相較 "+daDay(view[i].change.prev_date)+" "+daWan(chs[i], true);
+      html+="<g><title>"+daEsc(tip)+"</title><rect x='"+(cx-bw/2).toFixed(1)+"' y='"+top.toFixed(1)+"' width='"+bw.toFixed(1)+"' height='"+h.toFixed(1)+"' fill='"+fill+"'/></g>";
+    }
+    var ly=yOf(totals[i], tmin, tmax);
+    pts.push(cx.toFixed(1)+","+ly.toFixed(1));
+    var show=n<=8 || i===0 || i===n-1 || i%Math.ceil(n/6)===0;
+    if(show)html+="<text x='"+cx.toFixed(1)+"' y='"+(H-8)+"' text-anchor='middle' fill='#9A9A9A' font-size='10'>"+daDay(view[i].day.date)+"</text>";
+  }
+  html+="<polyline points='"+pts.join(" ")+"' fill='none' stroke='#E8C56B' stroke-width='2'/>";
+  for(i=0;i<n;i++){
+    var x=L+slot*(i+0.5), y=yOf(totals[i], tmin, tmax);
+    html+="<circle cx='"+x.toFixed(1)+"' cy='"+y.toFixed(1)+"' r='2.6' fill='#E8C56B'/>";
+  }
+  html+="<text x='"+(W-4)+"' y='"+(yOf(dataMax, tmin, tmax)+3).toFixed(1)+"' text-anchor='end' fill='#E8C56B' font-size='9'>"+daAxis(dataMax)+"</text>";
+  html+="<text x='"+(W-4)+"' y='"+(yOf(dataMin, tmin, tmax)+3).toFixed(1)+"' text-anchor='end' fill='#E8C56B' font-size='9'>"+daAxis(dataMin)+"</text>";
+  html+="</svg>";
+  html+="<div class='da-legend'><span><i class='da-sw' style='background:#F04444'></i><i class='da-sw' style='background:#16A34A'></i>柱：和上一筆紀錄比的變化</span><span><i class='da-sw' style='background:#E8C56B'></i>線：總資產（右軸，萬）</span></div>";
+  return html;
+}
+function daMovers(rows, up){
+  rows=(rows||[]).filter(function(r){return Math.abs(Number(r.twd)||0)>=50});
+  var html="<div class='da-mv'><h3>"+(up?"漲最多":"跌最多")+"</h3>";
+  if(!rows.length){html+="<div class='da-meta'>這段沒有"+(up?"往上":"往下")+"超過 0.01 萬的持股。</div></div>";return html}
+  var i, r, sub;
+  for(i=0;i<rows.length;i++){
+    r=rows[i];
+    sub=daEsc((r.market||"")+" "+(r.ticker||""))+" · "+daEsc(r.driver||"");
+    html+="<div class='da-row'><div style='min-width:0'><div class='da-nm'>"+daEsc(r.name||r.ticker||"")+"</div><div class='da-meta'>"+sub+"</div></div><div class='"+daTone(r.twd)+"'>"+daWan(r.twd, true)+"</div></div>";
+  }
+  html+="</div>";
+  return html;
+}
+function daCoverage(day){
+  var lines=day.lines||[], i, l, stock=0, stale=0, est=0, matured=0, markets={}, estRows=[], staleRows=[], recvRows=[];
+  for(i=0;i<lines.length;i++){
+    l=lines[i];
+    if(l.twd==null||l.status==="unpriced")continue;
+    if(l.type==="stock"){stock+=l.twd;markets[l.market]=(markets[l.market]||0)+l.twd;continue}
+    if(l.flag==="receivable")recvRows.push(l);
+    if(l.status==="estimated"){est+=l.twd;estRows.push(l);if(l.flag==="matured")matured+=l.twd}
+    else if(l.status==="stale"){stale+=l.twd;staleRows.push(l)}
+  }
+  estRows.sort(function(a,b){return (b.twd||0)-(a.twd||0)});
+  staleRows.sort(function(a,b){return (b.twd||0)-(a.twd||0)});
+  var order=["台股","美股","eToro","陸股"], bits=[], m;
+  for(i=0;i<order.length;i++){m=order[i];if(markets[m])bits.push(m+" "+daWan(markets[m]))}
+  var html="<div class='da-cover'><div>持股 <b>"+daWan(stock)+"</b>"+(bits.length?"（"+bits.join("、")+"）":"")+"</div>";
+  html+="<div>現金與存款 <b>"+daWan((day.total_twd||0)-stock)+"</b></div>";
+  if(recvRows.length){
+    var recvSum=0;
+    for(i=0;i<recvRows.length;i++)recvSum+=recvRows[i].twd||0;
+    html+="<div>賣出應收付 <b>"+daWan(recvSum)+"</b>（交割前的款項，算資金進出，不是股價虧損）</div>";
+    for(i=0;i<recvRows.length;i++){
+      l=recvRows[i];
+      html+="<div class='da-hint'>"+daEsc(l.name)+" "+daWan(l.twd)+"。"+daEsc(l.note||"")+"</div>";
+    }
+  }
+  html+="<div>沿用舊餘額 <b>"+daWan(stale)+"</b>，不是今天新抄的銀行數字。</div>";
+  html+="<div>估計仍計入 <b>"+daWan(est)+"</b>";
+  if(matured)html+="，其中已到期、餘額沒改記 "+daWan(matured);
+  html+="。</div>";
+  if(!day.complete)html+="<div class='da-hint'>有標的沒有報價或匯率，總資產少了這些部位："+daEsc((day.gaps||[]).join("、"))+"</div>";
+  html+="</div>";
+  if(estRows.length){
+    html+="<div class='da-est'><div style='font-weight:800;margin-bottom:4px'>估計仍計入</div>";
+    for(i=0;i<estRows.length;i++){
+      l=estRows[i];
+      html+="<div class='da-est-item'><div class='da-est-top'><span class='da-nm'>"+daEsc(l.name)+"</span><span>"+daWan(l.twd)+"</span></div>";
+      if(l.note)html+="<div class='da-est-note'>"+daEsc(l.note)+"</div>";
+      html+="</div>";
+    }
+    html+="</div>";
+  }
+  if(staleRows.length){
+    html+="<details><summary>沿用舊餘額 "+staleRows.length+" 筆，共 "+daWan(stale)+"</summary>";
+    for(i=0;i<staleRows.length;i++){
+      l=staleRows[i];
+      html+="<div>"+daEsc(l.name)+" "+daWan(l.twd)+(l.note?"。"+daEsc(l.note):"")+"</div>";
+    }
+    html+="</details>";
+  }
+  var omitted=day.omitted||[], shown=[], rest=[], o, tw;
+  for(i=0;i<omitted.length;i++){(omitted[i].prominent?shown:rest).push(omitted[i])}
+  if(shown.length||rest.length){
+    html+="<div class='da-cover'><div style='font-weight:800;color:#fff'>未計入</div>";
+    for(i=0;i<shown.length;i++){
+      o=shown[i]; tw=daFxTwd(day, o.amount, o.ccy);
+      var amtTxt=(tw==null||String(o.detail||"").indexOf("不重複")>=0)?"":(" "+daWan(tw));
+      html+="<div style='margin-top:4px'><b>"+daEsc(o.title)+"</b>"+amtTxt+"。"+daEsc(o.detail||"")+"</div>";
+    }
+    html+="</div>";
+    if(rest.length){
+      html+="<details><summary>其他未計入 "+rest.length+" 筆</summary>";
+      for(i=0;i<rest.length;i++){
+        o=rest[i]; tw=daFxTwd(day, o.amount, o.ccy);
+        var restAmt=(tw==null||String(o.detail||"").indexOf("不重複")>=0)?"":(" "+daWan(tw));
+        html+="<div>"+daEsc(o.title)+restAmt+"。"+daEsc(o.detail||"")+"</div>";
+      }
+      html+="</details>";
+    }
+  }
+  return html;
+}
+function daViewOf(hist){
+  var days=(hist&&hist.days||[]).slice(-30), by={}, i, view=[];
+  var changes=(hist&&hist.changes)||[];
+  for(i=0;i<changes.length;i++){if(changes[i]&&changes[i].date)by[changes[i].date]=changes[i]}
+  for(i=0;i<days.length;i++)view.push({day:days[i], change:by[days[i].date]||null});
+  return view;
+}
+function renderDaily(){
+  var box=document.getElementById("daily-asset");
+  if(!box)return;
+  var hist=state.assetHistory;
+  if(state.assetHistoryErr){
+    box.innerHTML="<div class='da-title'>每天資產變化</div><div class='da-sub'>每日資產紀錄讀不到，其餘頁面仍可使用。</div>";
+    return;
+  }
+  if(!hist){
+    box.innerHTML="<div class='da-title'>每天資產變化</div><div class='da-sub'>正在讀取每日資產紀錄…</div>";
+    return;
+  }
+  var view=daViewOf(hist);
+  if(!view.length){
+    box.innerHTML="<div class='da-title'>每天資產變化</div><div class='da-sub'>還沒有每日資產紀錄。曲線會從開始記錄的那一天畫起。</div>";
+    return;
+  }
+  var last=view[view.length-1], day=last.day, ch=last.change, html="", i, v, gap;
+  html="<div class='da-title'>每天資產變化</div>";
+  if(ch){
+    html+="<div class='da-hero "+daTone(ch.change_twd)+"'><span class='da-amt'>"+daWan(ch.change_twd, true)+"</span><span class='da-pct'>"+daPct(ch.change_pct)+"</span></div>";
+    html+="<div class='da-sub'>"+daDay(day.date)+" "+daEsc(String(day.as_of||"").slice(11))+" 的總資產 "+daWan(day.total_twd)+"，相較 "+daDay(ch.prev_date)+" "+daEsc(String(ch.prev_as_of||"").slice(11))+" 的 "+daWan(ch.prev_total_twd)+"</div>";
+    html+="<div class='da-rule'>紅字是增加，綠字是減少。</div>";
+    html+="<div class='da-split'>";
+    html+="<div><span>股價漲跌</span><b class='"+daTone(ch.price_twd)+"'>"+daWan(ch.price_twd, true)+"</b></div>";
+    html+="<div><span>匯率變動</span><b class='"+daTone(ch.fx_twd)+"'>"+daWan(ch.fx_twd, true)+"</b></div>";
+    html+="<div><span>資金進出</span><b class='"+daTone(ch.flow_twd)+"'>"+daWan(ch.flow_twd, true)+"</b></div>";
+    if(ch.gap_twd!=null && Math.abs(Number(ch.gap_twd))>=1)html+="<div><span>報價缺口</span><b class='"+daTone(ch.gap_twd)+"'>"+daWan(ch.gap_twd, true)+"</b></div>";
+    html+="</div>";
+    html+="<div class='da-hint'>股價漲跌只算股數沒變的那一段。匯率變動含外幣股票、現金和存款。資金進出是入金、出金、轉帳、買賣造成的股數或餘額變化，不算投資損益。萬元四捨五入到小數兩位。</div>";
+    if(ch.flow_items&&ch.flow_items.length){
+      html+="<div class='da-hint'>這段資金進出來自：";
+      for(i=0;i<ch.flow_items.length;i++)html+=(i?" ":"")+daEsc(ch.flow_items[i].name)+" "+daWan(ch.flow_items[i].twd, true)+"。"+daEsc(ch.flow_items[i].detail||"");
+      html+="</div>";
+    }else if(Math.abs(Number(ch.flow_twd)||0)<1){
+      html+="<div class='da-hint'>這兩筆紀錄之間，持股股數和入帳餘額都沒有改，所以資金進出是 0。</div>";
+    }
+  }else{
+    html+="<div class='da-hero'><span class='da-amt'>"+daWan(day.total_twd)+"</span></div>";
+    html+="<div class='da-sub'>"+daDay(day.date)+" 是開始記錄的第一天，還沒有前一日可比較。總資產 "+daWan(day.total_twd)+"</div>";
+  }
+  html+="<div class='da-chart'>"+daChart(view)+"</div>";
+  html+="<div class='da-days'>";
+  for(i=0;i<view.length;i++){
+    v=view[i];
+    gap="";
+    if(i>0){
+      var walked=daMissing([view[i-1].day, v.day]);
+      if(walked.length)gap="，中間沒有 "+walked.join("、");
+    }
+    html+="<div class='da-day'><span>"+daDay(v.day.date)+" "+daEsc(String(v.day.as_of||"").slice(11))+"</span><span>"+daWan(v.day.total_twd)+(v.change?" <b class='"+daTone(v.change.change_twd)+"'>"+daWan(v.change.change_twd, true)+"</b>":" <span class='gray'>開始記錄</span>")+daEsc(gap)+"</span></div>";
+  }
+  html+="</div>";
+  if(ch)html+="<div class='da-movers'>"+daMovers(ch.movers_up, true)+daMovers(ch.movers_down, false)+"</div>";
+  html+=daCoverage(day);
+  var rebuilt=[], d;
+  for(i=0;i<(hist.days||[]).length;i++){d=hist.days[i];if(d.origin==="rebuilt_from_saved_quotes")rebuilt.push(daDay(d.date))}
+  var missing=daMissing(hist.days||[]);
+  html+="<div class='da-hint'>曲線從有紀錄的日子開始，最多畫最近 30 筆，沒有快照的日期不補、也不估歷史股價。";
+  if(rebuilt.length)html+=" "+rebuilt.join("、")+" 是用倉庫裡已經存下的報價快照回推的，股數用現在的 holdings.json（那些天這個檔沒有改過），不是另外向行情商補的歷史股價。";
+  if(missing.length)html+=" 中間沒有 "+missing.join("、")+" 的快照。";
+  html+=" 同一天排程重跑只更新當天，前一天停在那天最後一筆。</div>";
+  box.innerHTML=html;
+}
 function render(){
   setTitle();
+  renderDaily();
   var el=document.getElementById("main");
   if(state.panel){el.innerHTML=renderPanel()}
   else if(state.market==="us"&&usData()){
@@ -2853,7 +3144,8 @@ function render(){
 }
 /* Static (GitHub Pages) data layer: reads files beside this page instead of the Python server.
    holdings.json / native_fx.json are the same files the server used; quotes.json is a snapshot
-   written by scripts/fetch_quotes.py (GitHub Actions, about every 15 minutes). */
+   written by scripts/fetch_quotes.py (GitHub Actions, about every 15 minutes).
+   asset_history.json keeps one asset total per Taipei date; the same action appends it. */
 var STATIC_SNAP=null;
 function staticGet(file){
   return fetch("./"+file,{cache:"no-store"}).then(function(r){
@@ -2963,7 +3255,8 @@ function reload(){
     var pFXH=api("/api/fx?pair=HKD/TWD").then(function(q){if(q&&q.rate)state.fxHkd=q}).catch(function(){});
     var pFXA=api("/api/fx?pair=AUD/TWD").then(function(q){if(q&&q.rate)state.fxAud=q}).catch(function(){});
     var pNat=api("/api/native_fx").then(function(h){if(h&&h.ok)state.nativeFx=h.data}).catch(function(){});
-    return Promise.all([pTW,pUS,pCN,pFX,pFXC,pFXJ,pFXH,pFXA,pNat]).then(function(){render()});
+    var pHist=staticGet("asset_history.json").then(function(h){state.assetHistory=h;state.assetHistoryErr=null}).catch(function(){state.assetHistory=null;state.assetHistoryErr="missing"});
+    return Promise.all([pTW,pUS,pCN,pFX,pFXC,pFXJ,pFXH,pFXA,pNat,pHist]).then(function(){render()});
   }).catch(function(e){showErr(e);render()});
 }
 document.getElementById("back").onclick=function(){state.panel=null;render()};
