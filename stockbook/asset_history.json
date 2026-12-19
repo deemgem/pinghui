@@ -3,7 +3,7 @@
  "timezone": "Asia/Taipei",
  "currency": "TWD",
  "note": "每天台灣時間一筆。同一天重跑只更新當天，較早的日期保留為那天最後一筆。沒有快照的日期不補、不估歷史股價。欄位裡標成估計或沿用舊餘額的現金，金額仍在合計裡，頁面會分開標出來。",
- "updated_at": "2026-12-19 07:12",
+ "updated_at": "2026-12-19 10:06",
  "days": [
   {
    "date": "2026-12-13",
@@ -6311,18 +6311,18 @@
   },
   {
    "date": "2026-12-19",
-   "as_of": "2026-12-19 07:12",
+   "as_of": "2026-12-19 10:06",
    "timezone": "Asia/Taipei",
    "origin": "quote_snapshot",
    "fx": {
     "USD": 33.071,
-    "CNY": 4.9363,
+    "CNY": 4.9407,
     "JPY": 0.2022,
     "HKD": 4.2266,
     "AUD": 21.348,
     "TWD": 1.0
    },
-   "total_twd": 24519904.26,
+   "total_twd": 24535149.4,
    "complete": true,
    "gaps": [],
    "quote_stale": [],
@@ -6366,11 +6366,11 @@
      "qty": 24606.51,
      "price": 1.0,
      "ccy": "CNY",
-     "fx": 4.9363,
+     "fx": 4.9407,
      "status": "stale",
      "flag": "stale_balance",
      "note": "金額基準日 2026-12-03，之後的進出沒有改檔，先沿用這筆餘額。",
-     "twd": 121465.12
+     "twd": 121573.38
     },
     {
      "k": "cash:native:cmb-cny-repo-204091",
@@ -6381,11 +6381,11 @@
      "qty": 1276000.0,
      "price": 1.0,
      "ccy": "CNY",
-     "fx": 4.9363,
+     "fx": 4.9407,
      "status": "estimated",
      "flag": "approx",
      "note": "本金是估計或待確認，契約仍在到期日前，計入合計並標成估計。 金額基準日 2026-12-03。",
-     "twd": 6298718.8
+     "twd": 6304333.2
     },
     {
      "k": "cash:native:fe-usd-demand",
@@ -6426,11 +6426,11 @@
      "qty": 500000.0,
      "price": 1.0,
      "ccy": "CNY",
-     "fx": 4.9363,
+     "fx": 4.9407,
      "status": "estimated",
      "flag": "matured",
      "note": "已到期且不續存，本金應回到活期，但活期餘額沒有改記。仍估在合計裡，避免被看成提款。 金額基準日 2026-12-03。",
-     "twd": 2468150.0
+     "twd": 2470350.0
     },
     {
      "k": "cash:native:fubon-cny-demand",
@@ -6441,11 +6441,11 @@
      "qty": 8156.22,
      "price": 1.0,
      "ccy": "CNY",
-     "fx": 4.9363,
+     "fx": 4.9407,
      "status": "stale",
      "flag": "stale_balance",
      "note": "金額基準日 2026-12-03，之後的進出沒有改檔，先沿用這筆餘額。",
-     "twd": 40261.55
+     "twd": 40297.44
     },
     {
      "k": "cash:native:fubon-cny-structured-20265113",
@@ -6456,11 +6456,11 @@
      "qty": 270000.0,
      "price": 1.0,
      "ccy": "CNY",
-     "fx": 4.9363,
+     "fx": 4.9407,
      "status": "estimated",
      "flag": "matured",
      "note": "已到期，記錄是計劃續存，但沒有新約。本金仍估在合計裡，避免被看成提款。 金額基準日 2026-12-03。",
-     "twd": 1332801.0
+     "twd": 1333989.0
     },
     {
      "k": "cash:native:fubon-cny-structured-20265146",
@@ -6471,11 +6471,11 @@
      "qty": 150000.0,
      "price": 1.0,
      "ccy": "CNY",
-     "fx": 4.9363,
+     "fx": 4.9407,
      "status": "stale",
      "flag": "stale_balance",
      "note": "金額基準日 2026-12-03，之後的進出沒有改檔，先沿用這筆餘額。",
-     "twd": 740445.0
+     "twd": 741105.0
     },
     {
      "k": "cash:native:fubon-cny-structured-20265196",
@@ -6486,11 +6486,11 @@
      "qty": 280000.0,
      "price": 1.0,
      "ccy": "CNY",
-     "fx": 4.9363,
+     "fx": 4.9407,
      "status": "stale",
      "flag": "stale_balance",
      "note": "金額基準日 2026-12-03，之後的進出沒有改檔，先沿用這筆餘額。",
-     "twd": 1382164.0
+     "twd": 1383396.0
     },
     {
      "k": "cash:native:fubon-cny-structured-260025",
@@ -6501,11 +6501,11 @@
      "qty": 400000.0,
      "price": 1.0,
      "ccy": "CNY",
-     "fx": 4.9363,
+     "fx": 4.9407,
      "status": "estimated",
      "flag": "matured",
      "note": "已到期且待核對，餘額沒有改記。本金仍估在合計裡，避免被看成提款。 金額基準日 2026-12-03。",
-     "twd": 1974520.0
+     "twd": 1976280.0
     },
     {
      "k": "cash:native:fubon-cny-td-200",
@@ -6516,11 +6516,11 @@
      "qty": 200000.0,
      "price": 1.0,
      "ccy": "CNY",
-     "fx": 4.9363,
+     "fx": 4.9407,
      "status": "stale",
      "flag": "stale_balance",
      "note": "金額基準日 2026-12-03，之後的進出沒有改檔，先沿用這筆餘額。",
-     "twd": 987260.0
+     "twd": 988140.0
     },
     {
      "k": "cash:native:fubon-cny-td-295",
@@ -6531,11 +6531,11 @@
      "qty": 200000.0,
      "price": 1.0,
      "ccy": "CNY",
-     "fx": 4.9363,
+     "fx": 4.9407,
      "status": "stale",
      "flag": "stale_balance",
      "note": "金額基準日 2026-12-03，之後的進出沒有改檔，先沿用這筆餘額。",
-     "twd": 987260.0
+     "twd": 988140.0
     },
     {
      "k": "cn:159612",
@@ -6546,11 +6546,11 @@
      "qty": 3100.0,
      "price": 1.969,
      "ccy": "CNY",
-     "fx": 4.9363,
+     "fx": 4.9407,
      "status": "included",
      "flag": "",
      "note": "",
-     "twd": 30130.68
+     "twd": 30157.54
     },
     {
      "k": "cn:159655",
@@ -6561,11 +6561,11 @@
      "qty": 100.0,
      "price": 1.906,
      "ccy": "CNY",
-     "fx": 4.9363,
+     "fx": 4.9407,
      "status": "included",
      "flag": "",
      "note": "",
-     "twd": 940.86
+     "twd": 941.7
     },
     {
      "k": "cn:159659",
@@ -6576,11 +6576,11 @@
      "qty": 800.0,
      "price": 2.291,
      "ccy": "CNY",
-     "fx": 4.9363,
+     "fx": 4.9407,
      "status": "included",
      "flag": "",
      "note": "",
-     "twd": 9047.25
+     "twd": 9055.31
     },
     {
      "k": "cn:159757",
@@ -6591,11 +6591,11 @@
      "qty": 1400.0,
      "price": 0.576,
      "ccy": "CNY",
-     "fx": 4.9363,
+     "fx": 4.9407,
      "status": "included",
      "flag": "",
      "note": "",
-     "twd": 3980.63
+     "twd": 3984.18
     },
     {
      "k": "cn:159834",
@@ -6606,11 +6606,11 @@
      "qty": 5000.0,
      "price": 7.87,
      "ccy": "CNY",
-     "fx": 4.9363,
+     "fx": 4.9407,
      "status": "included",
      "flag": "",
      "note": "",
-     "twd": 194243.4
+     "twd": 194416.54
     },
     {
      "k": "cn:511010",
@@ -6621,11 +6621,11 @@
      "qty": 100.0,
      "price": 142.013,
      "ccy": "CNY",
-     "fx": 4.9363,
+     "fx": 4.9407,
      "status": "included",
      "flag": "",
      "note": "",
-     "twd": 70101.88
+     "twd": 70164.36
     },
     {
      "k": "cn:512690",
@@ -6636,11 +6636,11 @@
      "qty": 5300.0,
      "price": 0.469,
      "ccy": "CNY",
-     "fx": 4.9363,
+     "fx": 4.9407,
      "status": "included",
      "flag": "",
      "note": "",
-     "twd": 12270.16
+     "twd": 12281.1
     },
     {
      "k": "cn:513170",
@@ -6651,11 +6651,11 @@
      "qty": 1000.0,
      "price": 1.489,
      "ccy": "CNY",
-     "fx": 4.9363,
+     "fx": 4.9407,
      "status": "included",
      "flag": "",
      "note": "",
-     "twd": 7350.15
+     "twd": 7356.7
     },
     {
      "k": "cn:513500",
@@ -6666,11 +6666,11 @@
      "qty": 10000.0,
      "price": 2.52,
      "ccy": "CNY",
-     "fx": 4.9363,
+     "fx": 4.9407,
      "status": "included",
      "flag": "",
      "note": "",
-     "twd": 124394.76
+     "twd": 124505.64
     },
     {
      "k": "cn:515030",
@@ -6681,11 +6681,11 @@
      "qty": 1100.0,
      "price": 1.226,
      "ccy": "CNY",
-     "fx": 4.9363,
+     "fx": 4.9407,
      "status": "included",
      "flag": "",
      "note": "",
-     "twd": 6657.09
+     "twd": 6663.03
     },
     {
      "k": "cn:515700",
@@ -6696,11 +6696,11 @@
      "qty": 1600.0,
      "price": 1.641,
      "ccy": "CNY",
-     "fx": 4.9363,
+     "fx": 4.9407,
      "status": "included",
      "flag": "",
      "note": "",
-     "twd": 12960.75
+     "twd": 12972.3
     },
     {
      "k": "cn:516770",
@@ -6711,11 +6711,11 @@
      "qty": 1100.0,
      "price": 0.951,
      "ccy": "CNY",
-     "fx": 4.9363,
+     "fx": 4.9407,
      "status": "included",
      "flag": "",
      "note": "",
-     "twd": 5163.86
+     "twd": 5168.47
     },
     {
      "k": "cn:517090",
@@ -6726,11 +6726,11 @@
      "qty": 3500.0,
      "price": 1.665,
      "ccy": "CNY",
-     "fx": 4.9363,
+     "fx": 4.9407,
      "status": "included",
      "flag": "",
      "note": "",
-     "twd": 28766.29
+     "twd": 28791.93
     },
     {
      "k": "cn:563020",
@@ -6741,11 +6741,11 @@
      "qty": 10400.0,
      "price": 1.202,
      "ccy": "CNY",
-     "fx": 4.9363,
+     "fx": 4.9407,
      "status": "included",
      "flag": "",
      "note": "",
-     "twd": 61707.7
+     "twd": 61762.7
     },
     {
      "k": "cn:600715",
@@ -6756,11 +6756,11 @@
      "qty": 100.0,
      "price": 1.85,
      "ccy": "CNY",
-     "fx": 4.9363,
+     "fx": 4.9407,
      "status": "included",
      "flag": "",
      "note": "",
-     "twd": 913.22
+     "twd": 914.03
     },
     {
      "k": "cn:600941",
@@ -6771,11 +6771,11 @@
      "qty": 100.0,
      "price": 103.52,
      "ccy": "CNY",
-     "fx": 4.9363,
+     "fx": 4.9407,
      "status": "included",
      "flag": "",
      "note": "",
-     "twd": 51100.58
+     "twd": 51146.13
     },
     {
      "k": "cn:601728",
@@ -6786,11 +6786,11 @@
      "qty": 100.0,
      "price": 6.97,
      "ccy": "CNY",
-     "fx": 4.9363,
+     "fx": 4.9407,
      "status": "included",
      "flag": "",
      "note": "",
-     "twd": 3440.6
+     "twd": 3443.67
     },
     {
      "k": "cn:603568",
@@ -6801,11 +6801,11 @@
      "qty": 120.0,
      "price": 13.0,
      "ccy": "CNY",
-     "fx": 4.9363,
+     "fx": 4.9407,
      "status": "included",
      "flag": "",
      "note": "",
-     "twd": 7700.63
+     "twd": 7707.49
     },
     {
      "k": "cn:688378",
@@ -6816,11 +6816,11 @@
      "qty": 800.0,
      "price": 35.3,
      "ccy": "CNY",
-     "fx": 4.9363,
+     "fx": 4.9407,
      "status": "included",
      "flag": "",
      "note": "",
-     "twd": 139401.11
+     "twd": 139525.37
     },
     {
      "k": "etoro:AAPL",
@@ -8070,17 +8070,17 @@
   {
    "date": "2026-12-19",
    "prev_date": "2026-12-18",
-   "as_of": "2026-12-19 07:12",
+   "as_of": "2026-12-19 10:06",
    "prev_as_of": "2026-12-18 23:18",
-   "total_twd": 24519904.26,
+   "total_twd": 24535149.4,
    "prev_total_twd": 24521471.48,
-   "change_twd": -1567.22,
-   "change_pct": -6.4e-05,
+   "change_twd": 13677.92,
+   "change_pct": 0.000558,
    "price_twd": 6580.56,
-   "fx_twd": -8147.8,
-   "flow_twd": 0.02,
+   "fx_twd": 7097.35,
+   "flow_twd": 0.01,
    "gap_twd": 0.0,
-   "rounding_twd": 0.02,
+   "rounding_twd": 0.01,
    "movers_up": [
     {
      "ticker": "VOO",
@@ -8133,18 +8133,7 @@
      "driver": "股價"
     }
    ],
-   "movers_down": [
-    {
-     "ticker": "159834",
-     "name": "南方上海金ETF",
-     "market": "陸股",
-     "twd": -62.96,
-     "price_twd": 0.0,
-     "fx_twd": -62.96,
-     "flow_twd": 0.0,
-     "driver": "匯率"
-    }
-   ],
+   "movers_down": [],
    "flow_items": []
   }
  ]
