@@ -1,96 +1,96 @@
 {
- "generated_at": "2026-12-22 11:41",
- "generated_at_iso": "2026-12-22T11:41:35+08:00",
+ "generated_at": "2026-12-22 18:46",
+ "generated_at_iso": "2026-12-22T18:46:35+08:00",
  "timezone": "Asia/Taipei",
  "tw": {
-  "updated_at": "12-22 11:41",
-  "fetched_at": "2026-12-22 11:41",
+  "updated_at": "12-22 18:46",
+  "fetched_at": "2026-12-22 18:46",
   "timezone": "Asia/Taipei",
   "stale": false,
   "quotes": {
    "00679B": {
     "ticker": "00679B",
     "name": "元大美債20年",
-    "price": 26.33,
+    "price": 26.35,
     "prev_close": 26.39,
-    "change": -0.06,
-    "change_pct": -0.2274,
-    "time": "11:39:55",
+    "change": -0.04,
+    "change_pct": -0.1516,
+    "time": "13:30:00",
     "source": "mis",
     "date": "2026-12-22",
-    "fetched_at": "2026-12-22 11:41"
+    "fetched_at": "2026-12-22 18:46"
    },
    "00878": {
     "ticker": "00878",
     "name": "國泰永續高股息",
-    "price": 28.21,
+    "price": 27.97,
     "prev_close": 28.27,
-    "change": -0.06,
-    "change_pct": -0.2122,
-    "time": "11:39:59",
+    "change": -0.3,
+    "change_pct": -1.0612,
+    "time": "13:30:00",
     "source": "mis",
     "date": "2026-12-22",
-    "fetched_at": "2026-12-22 11:41"
+    "fetched_at": "2026-12-22 18:46"
    },
    "4904": {
     "ticker": "4904",
     "name": "遠傳",
-    "price": 104.0,
+    "price": 102.5,
     "prev_close": 103.5,
-    "change": 0.5,
-    "change_pct": 0.4831,
-    "time": "11:40:02",
+    "change": -1.0,
+    "change_pct": -0.9662,
+    "time": "13:30:00",
     "source": "mis",
     "date": "2026-12-22",
-    "fetched_at": "2026-12-22 11:41"
+    "fetched_at": "2026-12-22 18:46"
    },
    "8926": {
     "ticker": "8926",
     "name": "台汽電",
-    "price": 55.6,
+    "price": 56.0,
     "prev_close": 54.9,
-    "change": 0.7,
-    "change_pct": 1.275,
-    "time": "11:40:03",
+    "change": 1.1,
+    "change_pct": 2.0036,
+    "time": "13:30:00",
     "source": "mis",
     "date": "2026-12-22",
-    "fetched_at": "2026-12-22 11:41"
+    "fetched_at": "2026-12-22 18:46"
    },
    "00713": {
     "ticker": "00713",
     "name": "元大台灣高息低波",
-    "price": 58.45,
+    "price": 58.0,
     "prev_close": 58.4,
-    "change": 0.05,
-    "change_pct": 0.0856,
-    "time": "11:40:02",
+    "change": -0.4,
+    "change_pct": -0.6849,
+    "time": "13:30:00",
     "source": "mis",
     "date": "2026-12-22",
-    "fetched_at": "2026-12-22 11:41"
+    "fetched_at": "2026-12-22 18:46"
    },
    "1102": {
     "ticker": "1102",
     "name": "亞泥",
-    "price": 32.25,
+    "price": 32.1,
     "prev_close": 32.15,
-    "change": 0.1,
-    "change_pct": 0.311,
-    "time": "11:39:51",
+    "change": -0.05,
+    "change_pct": -0.1555,
+    "time": "13:30:00",
     "source": "mis",
     "date": "2026-12-22",
-    "fetched_at": "2026-12-22 11:41"
+    "fetched_at": "2026-12-22 18:46"
    },
    "0050": {
     "ticker": "0050",
     "name": "元大台灣50",
-    "price": 91.75,
+    "price": 90.45,
     "prev_close": 93.15,
-    "change": -1.4,
-    "change_pct": -1.503,
-    "time": "11:39:59",
+    "change": -2.7,
+    "change_pct": -2.8986,
+    "time": "13:30:00",
     "source": "mis",
     "date": "2026-12-22",
-    "fetched_at": "2026-12-22 11:41"
+    "fetched_at": "2026-12-22 18:46"
    },
    "00646": {
     "ticker": "00646",
@@ -99,22 +99,22 @@
     "prev_close": 76.2,
     "change": 0.45,
     "change_pct": 0.5906,
-    "time": "11:39:57",
+    "time": "13:30:00",
     "source": "mis",
     "date": "2026-12-22",
-    "fetched_at": "2026-12-22 11:41"
+    "fetched_at": "2026-12-22 18:46"
    },
    "2633": {
     "ticker": "2633",
     "name": "台灣高鐵",
-    "price": 25.15,
+    "price": 25.05,
     "prev_close": 25.05,
-    "change": 0.1,
-    "change_pct": 0.3992,
-    "time": "11:39:38",
+    "change": 0.0,
+    "change_pct": 0.0,
+    "time": "13:30:00",
     "source": "mis",
     "date": "2026-12-22",
-    "fetched_at": "2026-12-22 11:41"
+    "fetched_at": "2026-12-22 18:46"
    },
    "9908": {
     "ticker": "9908",
@@ -123,10 +123,10 @@
     "prev_close": 28.6,
     "change": -0.05,
     "change_pct": -0.1748,
-    "time": "11:25:17",
+    "time": "13:30:00",
     "source": "mis",
     "date": "2026-12-22",
-    "fetched_at": "2026-12-22 11:41"
+    "fetched_at": "2026-12-22 18:46"
    },
    "2010": {
     "ticker": "2010",
@@ -135,64 +135,64 @@
     "prev_close": 21.85,
     "change": 0.1,
     "change_pct": 0.4577,
-    "time": "11:36:44",
+    "time": "13:30:00",
     "source": "mis",
     "date": "2026-12-22",
-    "fetched_at": "2026-12-22 11:41"
+    "fetched_at": "2026-12-22 18:46"
    },
    "2912": {
     "ticker": "2912",
     "name": "統一超",
-    "price": 201.5,
+    "price": 201.0,
     "prev_close": 202.0,
-    "change": -0.5,
-    "change_pct": -0.2475,
-    "time": "11:39:49",
+    "change": -1.0,
+    "change_pct": -0.495,
+    "time": "13:30:00",
     "source": "mis",
     "date": "2026-12-22",
-    "fetched_at": "2026-12-22 11:41"
+    "fetched_at": "2026-12-22 18:46"
    },
    "2002": {
     "ticker": "2002",
     "name": "中鋼",
-    "price": 17.5,
+    "price": 17.4,
     "prev_close": 17.55,
-    "change": -0.05,
-    "change_pct": -0.2849,
-    "time": "11:39:59",
+    "change": -0.15,
+    "change_pct": -0.8547,
+    "time": "13:30:00",
     "source": "mis",
     "date": "2026-12-22",
-    "fetched_at": "2026-12-22 11:41"
+    "fetched_at": "2026-12-22 18:46"
    },
    "006205": {
     "ticker": "006205",
     "name": "富邦上証",
-    "price": 38.99,
+    "price": 38.84,
     "prev_close": 39.1,
-    "change": -0.11,
-    "change_pct": -0.2813,
-    "time": "11:40:06",
+    "change": -0.26,
+    "change_pct": -0.665,
+    "time": "13:30:00",
     "source": "mis",
     "date": "2026-12-22",
-    "fetched_at": "2026-12-22 11:41"
+    "fetched_at": "2026-12-22 18:46"
    },
    "2412": {
     "ticker": "2412",
     "name": "中華電",
-    "price": 172.0,
+    "price": 172.5,
     "prev_close": 172.5,
-    "change": -0.5,
-    "change_pct": -0.2899,
-    "time": "11:40:01",
+    "change": 0.0,
+    "change_pct": 0.0,
+    "time": "13:30:00",
     "source": "mis",
     "date": "2026-12-22",
-    "fetched_at": "2026-12-22 11:41"
+    "fetched_at": "2026-12-22 18:46"
    }
   }
  },
  "us": {
-  "updated_at": "12-22 11:41",
-  "fetched_at": "2026-12-22 11:41",
+  "updated_at": "12-22 18:46",
+  "fetched_at": "2026-12-22 18:46",
   "timezone": "Asia/Taipei",
   "stale": false,
   "quotes": {
@@ -207,7 +207,7 @@
     "source": "yahoo",
     "date": "2026-12-22",
     "currency": "USD",
-    "fetched_at": "2026-12-22 11:41"
+    "fetched_at": "2026-12-22 18:46"
    },
    "AAPL": {
     "ticker": "AAPL",
@@ -220,7 +220,7 @@
     "source": "yahoo",
     "date": "2026-12-22",
     "currency": "USD",
-    "fetched_at": "2026-12-22 11:41"
+    "fetched_at": "2026-12-22 18:46"
    },
    "BA": {
     "ticker": "BA",
@@ -233,7 +233,7 @@
     "source": "yahoo",
     "date": "2026-12-22",
     "currency": "USD",
-    "fetched_at": "2026-12-22 11:41"
+    "fetched_at": "2026-12-22 18:46"
    },
    "GOOGL": {
     "ticker": "GOOGL",
@@ -246,7 +246,7 @@
     "source": "yahoo",
     "date": "2026-12-22",
     "currency": "USD",
-    "fetched_at": "2026-12-22 11:41"
+    "fetched_at": "2026-12-22 18:46"
    },
    "KO": {
     "ticker": "KO",
@@ -259,7 +259,7 @@
     "source": "yahoo",
     "date": "2026-12-22",
     "currency": "USD",
-    "fetched_at": "2026-12-22 11:41"
+    "fetched_at": "2026-12-22 18:46"
    },
    "BND": {
     "ticker": "BND",
@@ -272,7 +272,7 @@
     "source": "yahoo",
     "date": "2026-12-22",
     "currency": "USD",
-    "fetched_at": "2026-12-22 11:41"
+    "fetched_at": "2026-12-22 18:46"
    },
    "VTIP": {
     "ticker": "VTIP",
@@ -285,7 +285,7 @@
     "source": "yahoo",
     "date": "2026-12-22",
     "currency": "USD",
-    "fetched_at": "2026-12-22 11:41"
+    "fetched_at": "2026-12-22 18:46"
    },
    "META": {
     "ticker": "META",
@@ -298,7 +298,7 @@
     "source": "yahoo",
     "date": "2026-12-22",
     "currency": "USD",
-    "fetched_at": "2026-12-22 11:41"
+    "fetched_at": "2026-12-22 18:46"
    },
    "VOO": {
     "ticker": "VOO",
@@ -311,7 +311,7 @@
     "source": "yahoo",
     "date": "2026-12-22",
     "currency": "USD",
-    "fetched_at": "2026-12-22 11:41"
+    "fetched_at": "2026-12-22 18:46"
    },
    "MSFT": {
     "ticker": "MSFT",
@@ -324,7 +324,7 @@
     "source": "yahoo",
     "date": "2026-12-22",
     "currency": "USD",
-    "fetched_at": "2026-12-22 11:41"
+    "fetched_at": "2026-12-22 18:46"
    },
    "AAL": {
     "ticker": "AAL",
@@ -337,7 +337,7 @@
     "source": "yahoo",
     "date": "2026-12-22",
     "currency": "USD",
-    "fetched_at": "2026-12-22 11:41"
+    "fetched_at": "2026-12-22 18:46"
    },
    "TLT": {
     "ticker": "TLT",
@@ -350,7 +350,7 @@
     "source": "yahoo",
     "date": "2026-12-22",
     "currency": "USD",
-    "fetched_at": "2026-12-22 11:41"
+    "fetched_at": "2026-12-22 18:46"
    },
    "NVO": {
     "ticker": "NVO",
@@ -363,7 +363,7 @@
     "source": "yahoo",
     "date": "2026-12-22",
     "currency": "USD",
-    "fetched_at": "2026-12-22 11:41"
+    "fetched_at": "2026-12-22 18:46"
    },
    "AMD": {
     "ticker": "AMD",
@@ -376,7 +376,7 @@
     "source": "yahoo",
     "date": "2026-12-22",
     "currency": "USD",
-    "fetched_at": "2026-12-22 11:41"
+    "fetched_at": "2026-12-22 18:46"
    },
    "MSTR": {
     "ticker": "MSTR",
@@ -389,7 +389,7 @@
     "source": "yahoo",
     "date": "2026-12-22",
     "currency": "USD",
-    "fetched_at": "2026-12-22 11:41"
+    "fetched_at": "2026-12-22 18:46"
    },
    "AAOI": {
     "ticker": "AAOI",
@@ -402,7 +402,7 @@
     "source": "yahoo",
     "date": "2026-12-22",
     "currency": "USD",
-    "fetched_at": "2026-12-22 11:41"
+    "fetched_at": "2026-12-22 18:46"
    },
    "TSLA": {
     "ticker": "TSLA",
@@ -415,7 +415,7 @@
     "source": "yahoo",
     "date": "2026-12-22",
     "currency": "USD",
-    "fetched_at": "2026-12-22 11:41"
+    "fetched_at": "2026-12-22 18:46"
    },
    "CRCL": {
     "ticker": "CRCL",
@@ -428,7 +428,7 @@
     "source": "yahoo",
     "date": "2026-12-22",
     "currency": "USD",
-    "fetched_at": "2026-12-22 11:41"
+    "fetched_at": "2026-12-22 18:46"
    },
    "XLU": {
     "ticker": "XLU",
@@ -441,7 +441,7 @@
     "source": "yahoo",
     "date": "2026-12-22",
     "currency": "USD",
-    "fetched_at": "2026-12-22 11:41"
+    "fetched_at": "2026-12-22 18:46"
    },
    "SPCX": {
     "ticker": "SPCX",
@@ -454,281 +454,281 @@
     "source": "yahoo",
     "date": "2026-12-22",
     "currency": "USD",
-    "fetched_at": "2026-12-22 11:41"
+    "fetched_at": "2026-12-22 18:46"
    }
   }
  },
  "cn": {
-  "updated_at": "12-22 11:41",
-  "fetched_at": "2026-12-22 11:41",
+  "updated_at": "12-22 18:46",
+  "fetched_at": "2026-12-22 18:46",
   "timezone": "Asia/Taipei",
   "stale": false,
   "quotes": {
    "511010": {
     "ticker": "511010",
     "name": "GUOTAI ASSET MANAGEMENT CO SSE ",
-    "price": 140.77,
+    "price": 140.799,
     "prev_close": 140.814,
-    "change": -0.044,
-    "change_pct": -0.0312,
-    "time": "11:26:30",
+    "change": -0.015,
+    "change_pct": -0.0107,
+    "time": "15:00:00",
     "source": "yahoo",
     "date": "2026-12-22",
     "currency": "CNY",
     "yahoo": "511010.SS",
-    "fetched_at": "2026-12-22 11:41"
+    "fetched_at": "2026-12-22 18:46"
    },
    "512690": {
     "ticker": "512690",
     "name": "PENGHUA FUND MANAGEMENT CO LTD ",
-    "price": 0.469,
+    "price": 0.475,
     "prev_close": 0.466,
-    "change": 0.003,
-    "change_pct": 0.6438,
-    "time": "11:26:36",
+    "change": 0.009,
+    "change_pct": 1.9313,
+    "time": "15:00:00",
     "source": "yahoo",
     "date": "2026-12-22",
     "currency": "CNY",
     "yahoo": "512690.SS",
-    "fetched_at": "2026-12-22 11:41"
+    "fetched_at": "2026-12-22 18:46"
    },
    "513170": {
     "ticker": "513170",
     "name": "PENGHUA FUND MANAGEMENT CO LTD ",
-    "price": 1.493,
+    "price": 1.491,
     "prev_close": 1.484,
-    "change": 0.009,
-    "change_pct": 0.6065,
-    "time": "11:26:22",
+    "change": 0.007,
+    "change_pct": 0.4717,
+    "time": "14:56:01",
     "source": "yahoo",
     "date": "2026-12-22",
     "currency": "CNY",
     "yahoo": "513170.SS",
-    "fetched_at": "2026-12-22 11:41"
+    "fetched_at": "2026-12-22 18:46"
    },
    "513500": {
     "ticker": "513500",
     "name": "BOSERA ASSET MANAGEMENT CO LTD ",
-    "price": 2.569,
+    "price": 2.572,
     "prev_close": 2.553,
-    "change": 0.016,
-    "change_pct": 0.6267,
-    "time": "11:26:35",
+    "change": 0.019,
+    "change_pct": 0.7442,
+    "time": "15:00:02",
     "source": "yahoo",
     "date": "2026-12-22",
     "currency": "CNY",
     "yahoo": "513500.SS",
-    "fetched_at": "2026-12-22 11:41"
+    "fetched_at": "2026-12-22 18:46"
    },
    "515030": {
     "ticker": "515030",
     "name": "CHINA ASSET MANAGEMENT CO CAMC ",
-    "price": 1.247,
+    "price": 1.239,
     "prev_close": 1.249,
-    "change": -0.002,
-    "change_pct": -0.1601,
-    "time": "11:26:30",
+    "change": -0.01,
+    "change_pct": -0.8006,
+    "time": "15:00:00",
     "source": "yahoo",
     "date": "2026-12-22",
     "currency": "CNY",
     "yahoo": "515030.SS",
-    "fetched_at": "2026-12-22 11:41"
+    "fetched_at": "2026-12-22 18:46"
    },
    "515700": {
     "ticker": "515700",
     "name": "PING AN FUND MGMT CO LTD PA CSI",
-    "price": 1.672,
+    "price": 1.661,
     "prev_close": 1.671,
-    "change": 0.001,
-    "change_pct": 0.0598,
-    "time": "11:26:27",
+    "change": -0.01,
+    "change_pct": -0.5984,
+    "time": "15:00:00",
     "source": "yahoo",
     "date": "2026-12-22",
     "currency": "CNY",
     "yahoo": "515700.SS",
-    "fetched_at": "2026-12-22 11:41"
+    "fetched_at": "2026-12-22 18:46"
    },
    "516770": {
     "ticker": "516770",
     "name": "HUATAI-PINEBRIDGE FUND MANAGEME",
-    "price": 0.983,
+    "price": 0.982,
     "prev_close": 0.98,
-    "change": 0.003,
-    "change_pct": 0.3061,
-    "time": "11:24:54",
+    "change": 0.002,
+    "change_pct": 0.2041,
+    "time": "15:00:00",
     "source": "yahoo",
     "date": "2026-12-22",
     "currency": "CNY",
     "yahoo": "516770.SS",
-    "fetched_at": "2026-12-22 11:41"
+    "fetched_at": "2026-12-22 18:46"
    },
    "517090": {
     "ticker": "517090",
     "name": "GUOTAI ASSET MANAGEMENT CO FTSE",
-    "price": 1.665,
+    "price": 1.673,
     "prev_close": 1.666,
-    "change": -0.001,
-    "change_pct": -0.06,
-    "time": "11:22:02",
+    "change": 0.007,
+    "change_pct": 0.4202,
+    "time": "14:56:59",
     "source": "yahoo",
     "date": "2026-12-22",
     "currency": "CNY",
     "yahoo": "517090.SS",
-    "fetched_at": "2026-12-22 11:41"
+    "fetched_at": "2026-12-22 18:46"
    },
    "563020": {
     "ticker": "563020",
     "name": "E FUND MANAGEMENT CO LTD CSI DI",
-    "price": 1.195,
+    "price": 1.201,
     "prev_close": 1.193,
-    "change": 0.002,
-    "change_pct": 0.1676,
-    "time": "11:26:37",
+    "change": 0.008,
+    "change_pct": 0.6706,
+    "time": "15:00:01",
     "source": "yahoo",
     "date": "2026-12-22",
     "currency": "CNY",
     "yahoo": "563020.SS",
-    "fetched_at": "2026-12-22 11:41"
+    "fetched_at": "2026-12-22 18:46"
    },
    "600715": {
     "ticker": "600715",
     "name": "CULTURAL INVESTMENT HOLDINGS CO",
-    "price": 1.85,
+    "price": 1.84,
     "prev_close": 1.95,
-    "change": -0.1,
-    "change_pct": -5.1282,
-    "time": "11:26:35",
+    "change": -0.11,
+    "change_pct": -5.641,
+    "time": "15:00:02",
     "source": "yahoo",
     "date": "2026-12-22",
     "currency": "CNY",
     "yahoo": "600715.SS",
-    "fetched_at": "2026-12-22 11:41"
+    "fetched_at": "2026-12-22 18:46"
    },
    "600941": {
     "ticker": "600941",
     "name": "CHINA MOBILE LTD",
-    "price": 103.74,
+    "price": 104.7,
     "prev_close": 103.78,
-    "change": -0.04,
-    "change_pct": -0.0385,
-    "time": "11:26:37",
+    "change": 0.92,
+    "change_pct": 0.8865,
+    "time": "15:00:00",
     "source": "yahoo",
     "date": "2026-12-22",
     "currency": "CNY",
     "yahoo": "600941.SS",
-    "fetched_at": "2026-12-22 11:41"
+    "fetched_at": "2026-12-22 18:46"
    },
    "601728": {
     "ticker": "601728",
     "name": "CHINA TELECOM CORPORATION",
-    "price": 6.89,
+    "price": 7.0,
     "prev_close": 6.98,
-    "change": -0.09,
-    "change_pct": -1.2894,
-    "time": "11:26:33",
+    "change": 0.02,
+    "change_pct": 0.2865,
+    "time": "15:00:00",
     "source": "yahoo",
     "date": "2026-12-22",
     "currency": "CNY",
     "yahoo": "601728.SS",
-    "fetched_at": "2026-12-22 11:41"
+    "fetched_at": "2026-12-22 18:46"
    },
    "603568": {
     "ticker": "603568",
     "name": "ZHEJIANG WEIMING ENVIRONMENT PR",
-    "price": 13.26,
+    "price": 13.23,
     "prev_close": 13.03,
-    "change": 0.23,
-    "change_pct": 1.7652,
-    "time": "11:26:33",
+    "change": 0.2,
+    "change_pct": 1.5349,
+    "time": "15:00:00",
     "source": "yahoo",
     "date": "2026-12-22",
     "currency": "CNY",
     "yahoo": "603568.SS",
-    "fetched_at": "2026-12-22 11:41"
+    "fetched_at": "2026-12-22 18:46"
    },
    "688378": {
     "ticker": "688378",
     "name": "JILIN OLED MATERIAL TECH CO LTD",
-    "price": 35.81,
+    "price": 35.69,
     "prev_close": 36.91,
-    "change": -1.1,
-    "change_pct": -2.9802,
-    "time": "11:26:10",
+    "change": -1.22,
+    "change_pct": -3.3053,
+    "time": "15:00:01",
     "source": "yahoo",
     "date": "2026-12-22",
     "currency": "CNY",
     "yahoo": "688378.SS",
-    "fetched_at": "2026-12-22 11:41"
+    "fetched_at": "2026-12-22 18:46"
    },
    "159612": {
     "ticker": "159612",
     "name": "S & P ETF",
-    "price": 2.003,
+    "price": 1.997,
     "prev_close": 1.994,
-    "change": 0.009,
-    "change_pct": 0.4514,
-    "time": "11:26:18",
+    "change": 0.003,
+    "change_pct": 0.1505,
+    "time": "15:04:03",
     "source": "yahoo",
     "date": "2026-12-22",
     "currency": "CNY",
     "yahoo": "159612.SZ",
-    "fetched_at": "2026-12-22 11:41"
+    "fetched_at": "2026-12-22 18:46"
    },
    "159655": {
     "ticker": "159655",
     "name": "S & P500ETF",
-    "price": 1.95,
+    "price": 1.952,
     "prev_close": 1.94,
-    "change": 0.01,
-    "change_pct": 0.5155,
-    "time": "11:26:36",
+    "change": 0.012,
+    "change_pct": 0.6186,
+    "time": "15:04:15",
     "source": "yahoo",
     "date": "2026-12-22",
     "currency": "CNY",
     "yahoo": "159655.SZ",
-    "fetched_at": "2026-12-22 11:41"
+    "fetched_at": "2026-12-22 18:46"
    },
    "159659": {
     "ticker": "159659",
     "name": "CMF NASDAQ 100 ETF",
-    "price": 2.349,
+    "price": 2.346,
     "prev_close": 2.36,
-    "change": -0.011,
-    "change_pct": -0.4661,
-    "time": "11:26:33",
+    "change": -0.014,
+    "change_pct": -0.5932,
+    "time": "15:04:21",
     "source": "yahoo",
     "date": "2026-12-22",
     "currency": "CNY",
     "yahoo": "159659.SZ",
-    "fetched_at": "2026-12-22 11:41"
+    "fetched_at": "2026-12-22 18:46"
    },
    "159757": {
     "ticker": "159757",
     "name": "BATTERY 30",
-    "price": 0.586,
+    "price": 0.583,
     "prev_close": 0.586,
-    "change": 0.0,
-    "change_pct": 0.0,
-    "time": "11:26:36",
+    "change": -0.003,
+    "change_pct": -0.5119,
+    "time": "15:04:57",
     "source": "yahoo",
     "date": "2026-12-22",
     "currency": "CNY",
     "yahoo": "159757.SZ",
-    "fetched_at": "2026-12-22 11:41"
+    "fetched_at": "2026-12-22 18:46"
    },
    "159834": {
     "ticker": "159834",
     "name": "SHAU ETF",
-    "price": 7.789,
+    "price": 7.72,
     "prev_close": 7.837,
-    "change": -0.048,
-    "change_pct": -0.6125,
-    "time": "11:26:37",
+    "change": -0.117,
+    "change_pct": -1.4929,
+    "time": "15:04:45",
     "source": "yahoo",
     "date": "2026-12-22",
     "currency": "CNY",
     "yahoo": "159834.SZ",
-    "fetched_at": "2026-12-22 11:41"
+    "fetched_at": "2026-12-22 18:46"
    }
   }
  },
@@ -736,52 +736,52 @@
   "USD/TWD": {
    "ok": true,
    "pair": "USD/TWD",
-   "rate": 33.075,
-   "updated_at": "12-22 11:41",
+   "rate": 33.106,
+   "updated_at": "12-22 18:46",
    "timezone": "Asia/Taipei",
    "source": "yahoo",
    "stale": false,
-   "fetched_at": "2026-12-22 11:41"
+   "fetched_at": "2026-12-22 18:46"
   },
   "CNY/TWD": {
    "ok": true,
    "pair": "CNY/TWD",
-   "rate": 4.9386,
-   "updated_at": "12-22 11:41",
+   "rate": 4.9448,
+   "updated_at": "12-22 18:46",
    "timezone": "Asia/Taipei",
    "source": "yahoo",
    "stale": false,
-   "fetched_at": "2026-12-22 11:41"
+   "fetched_at": "2026-12-22 18:46"
   },
   "JPY/TWD": {
    "ok": true,
    "pair": "JPY/TWD",
-   "rate": 0.2024,
-   "updated_at": "12-22 11:41",
+   "rate": 0.2028,
+   "updated_at": "12-22 18:46",
    "timezone": "Asia/Taipei",
    "source": "yahoo",
    "stale": false,
-   "fetched_at": "2026-12-22 11:41"
+   "fetched_at": "2026-12-22 18:46"
   },
   "HKD/TWD": {
    "ok": true,
    "pair": "HKD/TWD",
-   "rate": 4.229,
-   "updated_at": "12-22 11:41",
+   "rate": 4.2319,
+   "updated_at": "12-22 18:46",
    "timezone": "Asia/Taipei",
    "source": "yahoo",
    "stale": false,
-   "fetched_at": "2026-12-22 11:41"
+   "fetched_at": "2026-12-22 18:46"
   },
   "AUD/TWD": {
    "ok": true,
    "pair": "AUD/TWD",
-   "rate": 21.428,
-   "updated_at": "12-22 11:41",
+   "rate": 21.509,
+   "updated_at": "12-22 18:46",
    "timezone": "Asia/Taipei",
    "source": "yahoo",
    "stale": false,
-   "fetched_at": "2026-12-22 11:41"
+   "fetched_at": "2026-12-22 18:46"
   }
  },
  "status": {
