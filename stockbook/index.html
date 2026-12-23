@@ -1869,6 +1869,17 @@ function nativeProductKey(it){
   if(m)keys=keys.concat(m);
   return keys;
 }
+function nativeTokenHit(blob, key){
+  var k=String(key||""), s=String(blob||""), i=0, at, prev, next;
+  if(!k)return false;
+  while((at=s.indexOf(k,i))>=0){
+    prev=at>0?s.charAt(at-1):"";
+    next=(at+k.length<s.length)?s.charAt(at+k.length):"";
+    if(!/[0-9A-Za-z]/.test(prev)&&!/[0-9A-Za-z]/.test(next))return true;
+    i=at+1;
+  }
+  return false;
+}
 function nativeRealizedInterest(it, allItems){
   var i,x,blob,keys,m,amt;
   if(!it)return {amt:null, id:null};
@@ -1880,7 +1891,7 @@ function nativeRealizedInterest(it, allItems){
     x=allItems[i];
     if(!x||x.kind!=="interest")continue;
     blob=String(x.notes||"")+" "+String(x.item||"")+" "+String(x.id||"");
-    if(keys.some(function(k){return k&&blob.indexOf(k)>=0})||(it.maturity&&x.maturity===it.maturity&&x.currency===it.currency)){
+    if(keys.some(function(k){return nativeTokenHit(blob,k)})||(it.maturity&&x.maturity===it.maturity&&x.currency===it.currency)){
       if(x.amount!=null&&isFinite(Number(x.amount)))return {amt:Number(x.amount), id:x.id||i};
     }
   }
@@ -2506,7 +2517,8 @@ return html+"<div style='border-top:1px solid #3A3A3A'></div>";
 function renderNativeRealized(){
   var data=state.nativeFx||{}, items=data.items||[], today=taipeiStartOfToday();
   var rows=[], used={}, i,it,kind,intv,ccy,rate,twdP,twdI,html="", out=[], r, no, prinTxt, intTxt, rateTxt;
-  var sumI=0, sumP=0, sumTI=0, sumTP=0, iOk=true, pOk=true, tiOk=true, tpOk=true, oneCcy=null, mixed=false;
+  var sumI=0, sumP=0, sumTI=0, sumTP=0, pOk=true, tpOk=true, oneCcy=null, mixed=false;
+  var knownI=0, pendingI=0, knownTI=0, pendNote="", twdRef="";
   for(i=0;i<items.length;i++){
     it=items[i]||{};
     kind=it.kind||"";
@@ -2533,8 +2545,12 @@ function renderNativeRealized(){
     if(r.it.amount==null||!isFinite(Number(r.it.amount)))pOk=false;
     else sumP+=Number(r.it.amount);
     if(r.twdP==null)tpOk=false; else sumTP+=r.twdP;
-    if(r.interest==null)iOk=false; else sumI+=r.interest;
-    if(r.twdI==null)tiOk=false; else sumTI+=r.twdI;
+    if(r.interest==null)pendingI++;
+    else{
+      knownI++;
+      sumI+=r.interest;
+      if(r.twdI!=null){sumTI+=r.twdI; knownTI++;}
+    }
     if(isNativeTwd()){
       prinTxt=r.twdP==null?"待填":fxAmt(r.twdP,true)+" 台幣";
       intTxt=r.twdI==null?"待填":realizedAmt(r.twdI);
@@ -2545,19 +2561,24 @@ function renderNativeRealized(){
     out.push([no,nativeEsc(r.it.bank||"待填"),nativeEsc(r.it.item||"—"),prinTxt,intTxt,nativeEsc(r.rateTxt||"待填"),nativeMaturityRemain(r.it),nativeEsc(r.it.notes||"—")]);
   }
   var totInt, totPrin, ovInt, ovPrin, unit;
+  pendNote=pendingI>0?("（另有 "+pendingI+" 筆待填）"):"";
   if(isNativeTwd()){
-    totInt=tiOk?realizedAmt(sumTI)+" 台幣":"待填";
+    totInt=knownTI?realizedAmt(sumTI)+" 台幣"+pendNote:"待填";
     totPrin=tpOk?fxAmt(sumTP,true)+" 台幣":"待填";
-    ovInt=tiOk?sumTI:null;
+    ovInt=knownTI?sumTI:null;
   }else if(!mixed){
     unit=(oneCcy==="USD")?"$":"¥";
-    totInt=iOk?unit+realizedAmt(sumI):"待填";
+    if(!knownI)totInt="待填";
+    else{
+      twdRef=(knownTI===knownI)?("　參考 "+fxAmt(sumTI)+" 台幣"):"";
+      totInt=unit+realizedAmt(sumI)+twdRef+pendNote;
+    }
     totPrin=pOk?fxAmt(sumP,true):"待填";
-    ovInt=iOk?sumI:null;
+    ovInt=knownI?sumI:null;
   }else{
-    totInt=tiOk?realizedAmt(sumTI)+" 台幣（各幣原幣不相加，改列台幣）":"待填";
+    totInt=knownTI?realizedAmt(sumTI)+" 台幣（各幣原幣不相加，改列台幣）"+pendNote:"待填";
     totPrin=tpOk?fxAmt(sumTP,true)+" 台幣":"待填";
-    ovInt=tiOk?sumTI:null;
+    ovInt=knownTI?sumTI:null;
   }
   html+="<div id='overview'>"+
     cell("已實現合計",totInt,ovInt!=null?tone(ovInt):"")+
@@ -2565,8 +2586,7 @@ function renderNativeRealized(){
     cell("筆數",String(rows.length))+
     "</div>";
   html+=table(["編號","銀行","項目",isNativeTwd()?"本金（台幣）":"本金",isNativeTwd()?"已實現利息（台幣）":"已實現利息","報酬率","到期日","備註"],out,3);
-  unit=isNativeTwd()?"":( (!mixed&&oneCcy==="USD")?"$":"¥");
-  html+="<div class='int-total'><div class='int-total-row'>已實現合計 <b>"+(isNativeTwd()||mixed?"":unit)+ (isNativeTwd()?(tiOk?realizedAmt(sumTI):"待填"):(mixed?(tiOk?realizedAmt(sumTI)+" 台幣":"待填"):(iOk?realizedAmt(sumI):"待填"))) +(isNativeTwd()?" 台幣":"")+"</b></div></div>";
+  html+="<div class='int-total'><div class='int-total-row'>已實現合計 <b>"+totInt+"</b></div></div>";
   return html+"<div style='border-top:1px solid #3A3A3A'></div>";
 }
 
