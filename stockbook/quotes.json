@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-24 00:45",
- "generated_at_iso": "2026-12-24T00:45:49+08:00",
+ "generated_at": "2026-12-24 05:41",
+ "generated_at_iso": "2026-12-24T05:41:23+08:00",
  "timezone": "Asia/Taipei",
  "tw": {
-  "updated_at": "12-24 00:45",
-  "fetched_at": "2026-12-24 00:45",
+  "updated_at": "12-24 05:41",
+  "fetched_at": "2026-12-24 05:41",
   "timezone": "Asia/Taipei",
   "stale": false,
   "quotes": {
@@ -18,7 +18,7 @@
     "time": "13:30:00",
     "source": "mis",
     "date": "2026-12-23",
-    "fetched_at": "2026-12-24 00:45"
+    "fetched_at": "2026-12-24 05:41"
    },
    "00878": {
     "ticker": "00878",
@@ -30,7 +30,7 @@
     "time": "13:30:00",
     "source": "mis",
     "date": "2026-12-23",
-    "fetched_at": "2026-12-24 00:45"
+    "fetched_at": "2026-12-24 05:41"
    },
    "4904": {
     "ticker": "4904",
@@ -42,7 +42,7 @@
     "time": "13:30:00",
     "source": "mis",
     "date": "2026-12-23",
-    "fetched_at": "2026-12-24 00:45"
+    "fetched_at": "2026-12-24 05:41"
    },
    "8926": {
     "ticker": "8926",
@@ -54,7 +54,7 @@
     "time": "13:30:00",
     "source": "mis",
     "date": "2026-12-23",
-    "fetched_at": "2026-12-24 00:45"
+    "fetched_at": "2026-12-24 05:41"
    },
    "00713": {
     "ticker": "00713",
@@ -66,7 +66,7 @@
     "time": "13:30:00",
     "source": "mis",
     "date": "2026-12-23",
-    "fetched_at": "2026-12-24 00:45"
+    "fetched_at": "2026-12-24 05:41"
    },
    "1102": {
     "ticker": "1102",
@@ -78,7 +78,7 @@
     "time": "13:30:00",
     "source": "mis",
     "date": "2026-12-23",
-    "fetched_at": "2026-12-24 00:45"
+    "fetched_at": "2026-12-24 05:41"
    },
    "0050": {
     "ticker": "0050",
@@ -90,7 +90,7 @@
     "time": "13:30:00",
     "source": "mis",
     "date": "2026-12-23",
-    "fetched_at": "2026-12-24 00:45"
+    "fetched_at": "2026-12-24 05:41"
    },
    "00646": {
     "ticker": "00646",
@@ -102,7 +102,7 @@
     "time": "13:30:00",
     "source": "mis",
     "date": "2026-12-23",
-    "fetched_at": "2026-12-24 00:45"
+    "fetched_at": "2026-12-24 05:41"
    },
    "2633": {
     "ticker": "2633",
@@ -114,7 +114,7 @@
     "time": "13:30:00",
     "source": "mis",
     "date": "2026-12-23",
-    "fetched_at": "2026-12-24 00:45"
+    "fetched_at": "2026-12-24 05:41"
    },
    "9908": {
     "ticker": "9908",
@@ -126,7 +126,7 @@
     "time": "13:30:00",
     "source": "mis",
     "date": "2026-12-23",
-    "fetched_at": "2026-12-24 00:45"
+    "fetched_at": "2026-12-24 05:41"
    },
    "2010": {
     "ticker": "2010",
@@ -138,7 +138,7 @@
     "time": "13:30:00",
     "source": "mis",
     "date": "2026-12-23",
-    "fetched_at": "2026-12-24 00:45"
+    "fetched_at": "2026-12-24 05:41"
    },
    "2912": {
     "ticker": "2912",
@@ -150,7 +150,7 @@
     "time": "13:30:00",
     "source": "mis",
     "date": "2026-12-23",
-    "fetched_at": "2026-12-24 00:45"
+    "fetched_at": "2026-12-24 05:41"
    },
    "2002": {
     "ticker": "2002",
@@ -162,7 +162,7 @@
     "time": "13:30:00",
     "source": "mis",
     "date": "2026-12-23",
-    "fetched_at": "2026-12-24 00:45"
+    "fetched_at": "2026-12-24 05:41"
    },
    "006205": {
     "ticker": "006205",
@@ -174,7 +174,7 @@
     "time": "13:30:00",
     "source": "mis",
     "date": "2026-12-23",
-    "fetched_at": "2026-12-24 00:45"
+    "fetched_at": "2026-12-24 05:41"
    },
    "2412": {
     "ticker": "2412",
@@ -186,281 +186,281 @@
     "time": "13:30:00",
     "source": "mis",
     "date": "2026-12-23",
-    "fetched_at": "2026-12-24 00:45"
+    "fetched_at": "2026-12-24 05:41"
    }
   }
  },
  "us": {
-  "updated_at": "12-24 00:45",
-  "fetched_at": "2026-12-24 00:45",
+  "updated_at": "12-24 05:41",
+  "fetched_at": "2026-12-24 05:41",
   "timezone": "Asia/Taipei",
   "stale": false,
   "quotes": {
    "BRK.B": {
     "ticker": "BRK.B",
     "name": "Berkshire Hathaway Inc. New",
-    "price": 587.74,
+    "price": 585.42,
     "prev_close": 584.17,
-    "change": 3.57,
-    "change_pct": 0.6111,
-    "time": "00:45:49",
+    "change": 1.25,
+    "change_pct": 0.214,
+    "time": "05:01:03",
     "source": "yahoo",
     "date": "2026-12-24",
     "currency": "USD",
-    "fetched_at": "2026-12-24 00:45"
+    "fetched_at": "2026-12-24 05:41"
    },
    "AAPL": {
     "ticker": "AAPL",
     "name": "Apple Inc.",
-    "price": 341.59,
+    "price": 342.43,
     "prev_close": 341.54,
-    "change": 0.05,
-    "change_pct": 0.0146,
-    "time": "00:45:46",
+    "change": 0.89,
+    "change_pct": 0.2606,
+    "time": "05:00:01",
     "source": "yahoo",
     "date": "2026-12-24",
     "currency": "USD",
-    "fetched_at": "2026-12-24 00:45"
+    "fetched_at": "2026-12-24 05:41"
    },
    "BA": {
     "ticker": "BA",
     "name": "Boeing Company (The)",
-    "price": 161.2,
+    "price": 161.19,
     "prev_close": 161.02,
-    "change": 0.18,
-    "change_pct": 0.1118,
-    "time": "00:45:44",
+    "change": 0.17,
+    "change_pct": 0.1056,
+    "time": "05:00:02",
     "source": "yahoo",
     "date": "2026-12-24",
     "currency": "USD",
-    "fetched_at": "2026-12-24 00:45"
+    "fetched_at": "2026-12-24 05:41"
    },
    "GOOGL": {
     "ticker": "GOOGL",
     "name": "Alphabet Inc.",
-    "price": 288.275,
+    "price": 289.42,
     "prev_close": 289.92,
-    "change": -1.645,
-    "change_pct": -0.5674,
-    "time": "00:45:46",
+    "change": -0.5,
+    "change_pct": -0.1725,
+    "time": "05:00:00",
     "source": "yahoo",
     "date": "2026-12-24",
     "currency": "USD",
-    "fetched_at": "2026-12-24 00:45"
+    "fetched_at": "2026-12-24 05:41"
    },
    "KO": {
     "ticker": "KO",
     "name": "Coca-Cola Company (The)",
-    "price": 93.605,
+    "price": 93.59,
     "prev_close": 93.28,
-    "change": 0.325,
-    "change_pct": 0.3484,
-    "time": "00:45:46",
+    "change": 0.31,
+    "change_pct": 0.3323,
+    "time": "05:00:02",
     "source": "yahoo",
     "date": "2026-12-24",
     "currency": "USD",
-    "fetched_at": "2026-12-24 00:45"
+    "fetched_at": "2026-12-24 05:41"
    },
    "BND": {
     "ticker": "BND",
     "name": "Vanguard Total Bond Market ETF",
-    "price": 70.665,
+    "price": 70.75,
     "prev_close": 70.74,
-    "change": -0.075,
-    "change_pct": -0.106,
-    "time": "00:45:47",
+    "change": 0.01,
+    "change_pct": 0.0141,
+    "time": "05:00:01",
     "source": "yahoo",
     "date": "2026-12-24",
     "currency": "USD",
-    "fetched_at": "2026-12-24 00:45"
+    "fetched_at": "2026-12-24 05:41"
    },
    "VTIP": {
     "ticker": "VTIP",
     "name": "Vanguard Short-Term Inflation-P",
-    "price": 47.956,
+    "price": 48.01,
     "prev_close": 48.02,
-    "change": -0.064,
-    "change_pct": -0.1333,
-    "time": "00:45:44",
+    "change": -0.01,
+    "change_pct": -0.0208,
+    "time": "05:00:00",
     "source": "yahoo",
     "date": "2026-12-24",
     "currency": "USD",
-    "fetched_at": "2026-12-24 00:45"
+    "fetched_at": "2026-12-24 05:41"
    },
    "META": {
     "ticker": "META",
     "name": "Meta Platforms, Inc.",
-    "price": 726.455,
+    "price": 730.22,
     "prev_close": 732.04,
-    "change": -5.585,
-    "change_pct": -0.7629,
-    "time": "00:45:47",
+    "change": -1.82,
+    "change_pct": -0.2486,
+    "time": "05:00:01",
     "source": "yahoo",
     "date": "2026-12-24",
     "currency": "USD",
-    "fetched_at": "2026-12-24 00:45"
+    "fetched_at": "2026-12-24 05:41"
    },
    "VOO": {
     "ticker": "VOO",
     "name": "Vanguard S&P 500 ETF",
-    "price": 671.2,
+    "price": 675.39,
     "prev_close": 669.94,
-    "change": 1.26,
-    "change_pct": 0.1881,
-    "time": "00:45:43",
+    "change": 5.45,
+    "change_pct": 0.8135,
+    "time": "05:00:00",
     "source": "yahoo",
     "date": "2026-12-24",
     "currency": "USD",
-    "fetched_at": "2026-12-24 00:45"
+    "fetched_at": "2026-12-24 05:41"
    },
    "MSFT": {
     "ticker": "MSFT",
     "name": "Microsoft Corporation",
-    "price": 457.88,
+    "price": 460.21,
     "prev_close": 458.91,
-    "change": -1.03,
-    "change_pct": -0.2244,
-    "time": "00:45:47",
+    "change": 1.3,
+    "change_pct": 0.2833,
+    "time": "05:00:01",
     "source": "yahoo",
     "date": "2026-12-24",
     "currency": "USD",
-    "fetched_at": "2026-12-24 00:45"
+    "fetched_at": "2026-12-24 05:41"
    },
    "AAL": {
     "ticker": "AAL",
     "name": "American Airlines Group, Inc.",
-    "price": 12.125,
+    "price": 12.28,
     "prev_close": 12.03,
-    "change": 0.095,
-    "change_pct": 0.7897,
-    "time": "00:45:47",
+    "change": 0.25,
+    "change_pct": 2.0781,
+    "time": "05:00:00",
     "source": "yahoo",
     "date": "2026-12-24",
     "currency": "USD",
-    "fetched_at": "2026-12-24 00:45"
+    "fetched_at": "2026-12-24 05:41"
    },
    "TLT": {
     "ticker": "TLT",
     "name": "iShares 20+ Year Treasury Bond ",
-    "price": 79.645,
+    "price": 79.89,
     "prev_close": 79.88,
-    "change": -0.235,
-    "change_pct": -0.2942,
-    "time": "00:45:44",
+    "change": 0.01,
+    "change_pct": 0.0125,
+    "time": "05:00:00",
     "source": "yahoo",
     "date": "2026-12-24",
     "currency": "USD",
-    "fetched_at": "2026-12-24 00:45"
+    "fetched_at": "2026-12-24 05:41"
    },
    "NVO": {
     "ticker": "NVO",
     "name": "Novo Nordisk A/S",
-    "price": 39.03,
+    "price": 39.28,
     "prev_close": 38.77,
-    "change": 0.26,
-    "change_pct": 0.6706,
-    "time": "00:45:21",
+    "change": 0.51,
+    "change_pct": 1.3155,
+    "time": "05:00:02",
     "source": "yahoo",
     "date": "2026-12-24",
     "currency": "USD",
-    "fetched_at": "2026-12-24 00:45"
+    "fetched_at": "2026-12-24 05:41"
    },
    "AMD": {
     "ticker": "AMD",
     "name": "Advanced Micro Devices, Inc.",
-    "price": 475.2,
+    "price": 487.62,
     "prev_close": 475.64,
-    "change": -0.44,
-    "change_pct": -0.0925,
-    "time": "00:45:49",
+    "change": 11.98,
+    "change_pct": 2.5187,
+    "time": "05:00:01",
     "source": "yahoo",
     "date": "2026-12-24",
     "currency": "USD",
-    "fetched_at": "2026-12-24 00:45"
+    "fetched_at": "2026-12-24 05:41"
    },
    "MSTR": {
     "ticker": "MSTR",
     "name": "Strategy Inc",
-    "price": 60.16,
+    "price": 61.41,
     "prev_close": 61.51,
-    "change": -1.35,
-    "change_pct": -2.1948,
-    "time": "00:45:48",
+    "change": -0.1,
+    "change_pct": -0.1626,
+    "time": "05:00:01",
     "source": "yahoo",
     "date": "2026-12-24",
     "currency": "USD",
-    "fetched_at": "2026-12-24 00:45"
+    "fetched_at": "2026-12-24 05:41"
    },
    "AAOI": {
     "ticker": "AAOI",
     "name": "Applied Optoelectronics, Inc.",
-    "price": 31.23,
+    "price": 32.34,
     "prev_close": 31.65,
-    "change": -0.42,
-    "change_pct": -1.327,
-    "time": "00:45:49",
+    "change": 0.69,
+    "change_pct": 2.1801,
+    "time": "05:00:01",
     "source": "yahoo",
     "date": "2026-12-24",
     "currency": "USD",
-    "fetched_at": "2026-12-24 00:45"
+    "fetched_at": "2026-12-24 05:41"
    },
    "TSLA": {
     "ticker": "TSLA",
     "name": "Tesla, Inc.",
-    "price": 392.17,
+    "price": 394.02,
     "prev_close": 392.16,
-    "change": 0.01,
-    "change_pct": 0.0025,
-    "time": "00:45:46",
+    "change": 1.86,
+    "change_pct": 0.4743,
+    "time": "05:00:00",
     "source": "yahoo",
     "date": "2026-12-24",
     "currency": "USD",
-    "fetched_at": "2026-12-24 00:45"
+    "fetched_at": "2026-12-24 05:41"
    },
    "CRCL": {
     "ticker": "CRCL",
     "name": "Circle Internet Group, Inc.",
-    "price": 46.36,
+    "price": 46.82,
     "prev_close": 46.59,
-    "change": -0.23,
-    "change_pct": -0.4937,
-    "time": "00:45:32",
+    "change": 0.23,
+    "change_pct": 0.4937,
+    "time": "05:00:02",
     "source": "yahoo",
     "date": "2026-12-24",
     "currency": "USD",
-    "fetched_at": "2026-12-24 00:45"
+    "fetched_at": "2026-12-24 05:41"
    },
    "XLU": {
     "ticker": "XLU",
     "name": "State Street Utilities Select S",
-    "price": 43.245,
+    "price": 43.35,
     "prev_close": 43.09,
-    "change": 0.155,
-    "change_pct": 0.3597,
-    "time": "00:45:44",
+    "change": 0.26,
+    "change_pct": 0.6034,
+    "time": "05:00:00",
     "source": "yahoo",
     "date": "2026-12-24",
     "currency": "USD",
-    "fetched_at": "2026-12-24 00:45"
+    "fetched_at": "2026-12-24 05:41"
    },
    "SPCX": {
     "ticker": "SPCX",
     "name": "Space Exploration Technologies ",
-    "price": 158.45,
+    "price": 154.91,
     "prev_close": 150.35,
-    "change": 8.1,
-    "change_pct": 5.3874,
-    "time": "00:45:48",
+    "change": 4.56,
+    "change_pct": 3.0329,
+    "time": "05:00:00",
     "source": "yahoo",
     "date": "2026-12-24",
     "currency": "USD",
-    "fetched_at": "2026-12-24 00:45"
+    "fetched_at": "2026-12-24 05:41"
    }
   }
  },
  "cn": {
-  "updated_at": "12-24 00:45",
-  "fetched_at": "2026-12-24 00:45",
+  "updated_at": "12-24 05:41",
+  "fetched_at": "2026-12-24 05:41",
   "timezone": "Asia/Taipei",
   "stale": false,
   "quotes": {
@@ -476,7 +476,7 @@
     "date": "2026-12-23",
     "currency": "CNY",
     "yahoo": "511010.SS",
-    "fetched_at": "2026-12-24 00:45"
+    "fetched_at": "2026-12-24 05:41"
    },
    "512690": {
     "ticker": "512690",
@@ -490,7 +490,7 @@
     "date": "2026-12-23",
     "currency": "CNY",
     "yahoo": "512690.SS",
-    "fetched_at": "2026-12-24 00:45"
+    "fetched_at": "2026-12-24 05:41"
    },
    "513170": {
     "ticker": "513170",
@@ -504,7 +504,7 @@
     "date": "2026-12-23",
     "currency": "CNY",
     "yahoo": "513170.SS",
-    "fetched_at": "2026-12-24 00:45"
+    "fetched_at": "2026-12-24 05:41"
    },
    "513500": {
     "ticker": "513500",
@@ -518,7 +518,7 @@
     "date": "2026-12-23",
     "currency": "CNY",
     "yahoo": "513500.SS",
-    "fetched_at": "2026-12-24 00:45"
+    "fetched_at": "2026-12-24 05:41"
    },
    "515030": {
     "ticker": "515030",
@@ -532,7 +532,7 @@
     "date": "2026-12-23",
     "currency": "CNY",
     "yahoo": "515030.SS",
-    "fetched_at": "2026-12-24 00:45"
+    "fetched_at": "2026-12-24 05:41"
    },
    "515700": {
     "ticker": "515700",
@@ -546,7 +546,7 @@
     "date": "2026-12-23",
     "currency": "CNY",
     "yahoo": "515700.SS",
-    "fetched_at": "2026-12-24 00:45"
+    "fetched_at": "2026-12-24 05:41"
    },
    "516770": {
     "ticker": "516770",
@@ -560,7 +560,7 @@
     "date": "2026-12-23",
     "currency": "CNY",
     "yahoo": "516770.SS",
-    "fetched_at": "2026-12-24 00:45"
+    "fetched_at": "2026-12-24 05:41"
    },
    "517090": {
     "ticker": "517090",
@@ -574,7 +574,7 @@
     "date": "2026-12-23",
     "currency": "CNY",
     "yahoo": "517090.SS",
-    "fetched_at": "2026-12-24 00:45"
+    "fetched_at": "2026-12-24 05:41"
    },
    "563020": {
     "ticker": "563020",
@@ -588,7 +588,7 @@
     "date": "2026-12-23",
     "currency": "CNY",
     "yahoo": "563020.SS",
-    "fetched_at": "2026-12-24 00:45"
+    "fetched_at": "2026-12-24 05:41"
    },
    "600715": {
     "ticker": "600715",
@@ -602,7 +602,7 @@
     "date": "2026-12-23",
     "currency": "CNY",
     "yahoo": "600715.SS",
-    "fetched_at": "2026-12-24 00:45"
+    "fetched_at": "2026-12-24 05:41"
    },
    "600941": {
     "ticker": "600941",
@@ -616,7 +616,7 @@
     "date": "2026-12-23",
     "currency": "CNY",
     "yahoo": "600941.SS",
-    "fetched_at": "2026-12-24 00:45"
+    "fetched_at": "2026-12-24 05:41"
    },
    "601728": {
     "ticker": "601728",
@@ -630,7 +630,7 @@
     "date": "2026-12-23",
     "currency": "CNY",
     "yahoo": "601728.SS",
-    "fetched_at": "2026-12-24 00:45"
+    "fetched_at": "2026-12-24 05:41"
    },
    "603568": {
     "ticker": "603568",
@@ -644,7 +644,7 @@
     "date": "2026-12-23",
     "currency": "CNY",
     "yahoo": "603568.SS",
-    "fetched_at": "2026-12-24 00:45"
+    "fetched_at": "2026-12-24 05:41"
    },
    "688378": {
     "ticker": "688378",
@@ -658,7 +658,7 @@
     "date": "2026-12-23",
     "currency": "CNY",
     "yahoo": "688378.SS",
-    "fetched_at": "2026-12-24 00:45"
+    "fetched_at": "2026-12-24 05:41"
    },
    "159612": {
     "ticker": "159612",
@@ -672,7 +672,7 @@
     "date": "2026-12-23",
     "currency": "CNY",
     "yahoo": "159612.SZ",
-    "fetched_at": "2026-12-24 00:45"
+    "fetched_at": "2026-12-24 05:41"
    },
    "159655": {
     "ticker": "159655",
@@ -686,7 +686,7 @@
     "date": "2026-12-23",
     "currency": "CNY",
     "yahoo": "159655.SZ",
-    "fetched_at": "2026-12-24 00:45"
+    "fetched_at": "2026-12-24 05:41"
    },
    "159659": {
     "ticker": "159659",
@@ -700,7 +700,7 @@
     "date": "2026-12-23",
     "currency": "CNY",
     "yahoo": "159659.SZ",
-    "fetched_at": "2026-12-24 00:45"
+    "fetched_at": "2026-12-24 05:41"
    },
    "159757": {
     "ticker": "159757",
@@ -714,7 +714,7 @@
     "date": "2026-12-23",
     "currency": "CNY",
     "yahoo": "159757.SZ",
-    "fetched_at": "2026-12-24 00:45"
+    "fetched_at": "2026-12-24 05:41"
    },
    "159834": {
     "ticker": "159834",
@@ -728,7 +728,7 @@
     "date": "2026-12-23",
     "currency": "CNY",
     "yahoo": "159834.SZ",
-    "fetched_at": "2026-12-24 00:45"
+    "fetched_at": "2026-12-24 05:41"
    }
   }
  },
@@ -736,52 +736,52 @@
   "USD/TWD": {
    "ok": true,
    "pair": "USD/TWD",
-   "rate": 33.064,
-   "updated_at": "12-24 00:45",
+   "rate": 33.041,
+   "updated_at": "12-24 05:41",
    "timezone": "Asia/Taipei",
    "source": "yahoo",
    "stale": false,
-   "fetched_at": "2026-12-24 00:45"
+   "fetched_at": "2026-12-24 05:41"
   },
   "CNY/TWD": {
    "ok": true,
    "pair": "CNY/TWD",
-   "rate": 4.9355,
-   "updated_at": "12-24 00:45",
+   "rate": 4.9314,
+   "updated_at": "12-24 05:41",
    "timezone": "Asia/Taipei",
    "source": "yahoo",
    "stale": false,
-   "fetched_at": "2026-12-24 00:45"
+   "fetched_at": "2026-12-24 05:41"
   },
   "JPY/TWD": {
    "ok": true,
    "pair": "JPY/TWD",
    "rate": 0.202,
-   "updated_at": "12-24 00:45",
+   "updated_at": "12-24 05:41",
    "timezone": "Asia/Taipei",
    "source": "yahoo",
    "stale": false,
-   "fetched_at": "2026-12-24 00:45"
+   "fetched_at": "2026-12-24 05:41"
   },
   "HKD/TWD": {
    "ok": true,
    "pair": "HKD/TWD",
-   "rate": 4.2253,
-   "updated_at": "12-24 00:45",
+   "rate": 4.2228,
+   "updated_at": "12-24 05:41",
    "timezone": "Asia/Taipei",
    "source": "yahoo",
    "stale": false,
-   "fetched_at": "2026-12-24 00:45"
+   "fetched_at": "2026-12-24 05:41"
   },
   "AUD/TWD": {
    "ok": true,
    "pair": "AUD/TWD",
-   "rate": 21.461,
-   "updated_at": "12-24 00:45",
+   "rate": 21.478,
+   "updated_at": "12-24 05:41",
    "timezone": "Asia/Taipei",
    "source": "yahoo",
    "stale": false,
-   "fetched_at": "2026-12-24 00:45"
+   "fetched_at": "2026-12-24 05:41"
   }
  },
  "status": {
