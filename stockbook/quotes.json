@@ -1,198 +1,198 @@
 {
- "generated_at": "2026-12-27 18:07",
- "generated_at_iso": "2026-12-27T18:07:51+08:00",
+ "generated_at": "2026-12-28 00:56",
+ "generated_at_iso": "2026-12-28T00:56:18+08:00",
  "timezone": "Asia/Taipei",
  "tw": {
-  "updated_at": "12-27 18:07",
-  "fetched_at": "2026-12-27 18:07",
+  "updated_at": "12-28 00:56",
+  "fetched_at": "2026-12-28 00:56",
   "timezone": "Asia/Taipei",
   "stale": false,
   "quotes": {
    "00679B": {
     "ticker": "00679B",
-    "name": "YUANTA SECURITIES INV TRUST CO ",
+    "name": "元大美債20年",
     "price": 26.29,
     "prev_close": 26.27,
     "change": 0.02,
     "change_pct": 0.0761,
-    "time": "13:30:01",
-    "source": "yahoo",
+    "time": "13:30:00",
+    "source": "mis",
     "date": "2026-12-24",
-    "fetched_at": "2026-12-27 18:07"
+    "fetched_at": "2026-12-28 00:56"
    },
    "00878": {
     "ticker": "00878",
-    "name": "CATHAY SECS INV TRUST CO LTD TA",
+    "name": "國泰永續高股息",
     "price": 27.71,
     "prev_close": 27.45,
     "change": 0.26,
     "change_pct": 0.9472,
-    "time": "13:30:02",
-    "source": "yahoo",
+    "time": "13:30:00",
+    "source": "mis",
     "date": "2026-12-24",
-    "fetched_at": "2026-12-27 18:07"
+    "fetched_at": "2026-12-28 00:56"
    },
    "4904": {
     "ticker": "4904",
-    "name": "FAR EASTONE TELECOMMUNICATIONS",
+    "name": "遠傳",
     "price": 101.0,
     "prev_close": 102.0,
     "change": -1.0,
     "change_pct": -0.9804,
-    "time": "13:30:02",
-    "source": "yahoo",
+    "time": "13:30:00",
+    "source": "mis",
     "date": "2026-12-24",
-    "fetched_at": "2026-12-27 18:07"
+    "fetched_at": "2026-12-28 00:56"
    },
    "8926": {
     "ticker": "8926",
-    "name": "TAIWAN COGENERATION CORP",
+    "name": "台汽電",
     "price": 57.6,
     "prev_close": 56.3,
     "change": 1.3,
     "change_pct": 2.3091,
-    "time": "13:30:30",
-    "source": "yahoo",
+    "time": "13:30:00",
+    "source": "mis",
     "date": "2026-12-24",
-    "fetched_at": "2026-12-27 18:07"
+    "fetched_at": "2026-12-28 00:56"
    },
    "00713": {
     "ticker": "00713",
-    "name": "YUANTA SECURITIES INV TRUST CO ",
+    "name": "元大台灣高息低波",
     "price": 57.8,
     "prev_close": 57.5,
     "change": 0.3,
     "change_pct": 0.5217,
-    "time": "13:30:35",
-    "source": "yahoo",
+    "time": "13:30:00",
+    "source": "mis",
     "date": "2026-12-24",
-    "fetched_at": "2026-12-27 18:07"
+    "fetched_at": "2026-12-28 00:56"
    },
    "1102": {
     "ticker": "1102",
-    "name": "ASIA CEMENT CORP",
+    "name": "亞泥",
     "price": 31.85,
     "prev_close": 31.85,
     "change": 0.0,
     "change_pct": 0.0,
-    "time": "13:30:11",
-    "source": "yahoo",
+    "time": "13:30:00",
+    "source": "mis",
     "date": "2026-12-24",
-    "fetched_at": "2026-12-27 18:07"
+    "fetched_at": "2026-12-28 00:56"
    },
    "0050": {
     "ticker": "0050",
-    "name": "YUANTA SECURITIES INV TRUST CO ",
+    "name": "元大台灣50",
     "price": 89.25,
     "prev_close": 87.05,
     "change": 2.2,
     "change_pct": 2.5273,
-    "time": "13:30:01",
-    "source": "yahoo",
+    "time": "13:30:00",
+    "source": "mis",
     "date": "2026-12-24",
-    "fetched_at": "2026-12-27 18:07"
+    "fetched_at": "2026-12-28 00:56"
    },
    "00646": {
     "ticker": "00646",
-    "name": "YUANTA SECURITIES INV TRUST CO ",
+    "name": "元大S&P500",
     "price": 77.1,
     "prev_close": 76.25,
     "change": 0.85,
     "change_pct": 1.1148,
-    "time": "13:30:03",
-    "source": "yahoo",
+    "time": "13:30:00",
+    "source": "mis",
     "date": "2026-12-24",
-    "fetched_at": "2026-12-27 18:07"
+    "fetched_at": "2026-12-28 00:56"
    },
    "2633": {
     "ticker": "2633",
-    "name": "TAIWAN HIGH SPEED RAIL CORP",
+    "name": "台灣高鐵",
     "price": 25.0,
     "prev_close": 25.0,
     "change": 0.0,
     "change_pct": 0.0,
-    "time": "13:30:20",
-    "source": "yahoo",
+    "time": "13:30:00",
+    "source": "mis",
     "date": "2026-12-24",
-    "fetched_at": "2026-12-27 18:07"
+    "fetched_at": "2026-12-28 00:56"
    },
    "9908": {
     "ticker": "9908",
-    "name": "THE GREAT TAIPEI GAS",
+    "name": "大台北",
     "price": 28.45,
     "prev_close": 28.5,
     "change": -0.05,
     "change_pct": -0.1754,
-    "time": "13:30:34",
-    "source": "yahoo",
+    "time": "13:30:00",
+    "source": "mis",
     "date": "2026-12-24",
-    "fetched_at": "2026-12-27 18:07"
+    "fetched_at": "2026-12-28 00:56"
    },
    "2010": {
     "ticker": "2010",
-    "name": "CHUN YUAN STEEL INDUSTRIAL CO",
+    "name": "春源",
     "price": 21.9,
     "prev_close": 21.7,
     "change": 0.2,
     "change_pct": 0.9217,
-    "time": "13:30:05",
-    "source": "yahoo",
+    "time": "13:30:00",
+    "source": "mis",
     "date": "2026-12-24",
-    "fetched_at": "2026-12-27 18:07"
+    "fetched_at": "2026-12-28 00:56"
    },
    "2912": {
     "ticker": "2912",
-    "name": "PRESIDENT CHAIN STORE CORP",
+    "name": "統一超",
     "price": 201.5,
     "prev_close": 200.0,
     "change": 1.5,
     "change_pct": 0.75,
-    "time": "13:30:27",
-    "source": "yahoo",
+    "time": "13:30:00",
+    "source": "mis",
     "date": "2026-12-24",
-    "fetched_at": "2026-12-27 18:07"
+    "fetched_at": "2026-12-28 00:56"
    },
    "2002": {
     "ticker": "2002",
-    "name": "CHINA STEEL CORP",
+    "name": "中鋼",
     "price": 17.35,
     "prev_close": 17.35,
     "change": 0.0,
     "change_pct": 0.0,
-    "time": "13:30:36",
-    "source": "yahoo",
+    "time": "13:30:00",
+    "source": "mis",
     "date": "2026-12-24",
-    "fetched_at": "2026-12-27 18:07"
+    "fetched_at": "2026-12-28 00:56"
    },
    "006205": {
     "ticker": "006205",
-    "name": "FUBON ASSET MANAGEMENT CO LTD S",
+    "name": "富邦上証",
     "price": 38.7,
     "prev_close": 38.76,
     "change": -0.06,
     "change_pct": -0.1548,
-    "time": "13:30:35",
-    "source": "yahoo",
+    "time": "13:30:00",
+    "source": "mis",
     "date": "2026-12-24",
-    "fetched_at": "2026-12-27 18:07"
+    "fetched_at": "2026-12-28 00:56"
    },
    "2412": {
     "ticker": "2412",
-    "name": "CHUNGHWA TELECOM",
+    "name": "中華電",
     "price": 170.0,
     "prev_close": 169.5,
     "change": 0.5,
     "change_pct": 0.295,
-    "time": "13:30:34",
-    "source": "yahoo",
+    "time": "13:30:00",
+    "source": "mis",
     "date": "2026-12-24",
-    "fetched_at": "2026-12-27 18:07"
+    "fetched_at": "2026-12-28 00:56"
    }
   }
  },
  "us": {
-  "updated_at": "12-27 18:07",
-  "fetched_at": "2026-12-27 18:07",
+  "updated_at": "12-28 00:56",
+  "fetched_at": "2026-12-28 00:56",
   "timezone": "Asia/Taipei",
   "stale": false,
   "quotes": {
@@ -207,7 +207,7 @@
     "source": "yahoo",
     "date": "2026-12-25",
     "currency": "USD",
-    "fetched_at": "2026-12-27 18:07"
+    "fetched_at": "2026-12-28 00:56"
    },
    "AAPL": {
     "ticker": "AAPL",
@@ -220,7 +220,7 @@
     "source": "yahoo",
     "date": "2026-12-25",
     "currency": "USD",
-    "fetched_at": "2026-12-27 18:07"
+    "fetched_at": "2026-12-28 00:56"
    },
    "BA": {
     "ticker": "BA",
@@ -233,7 +233,7 @@
     "source": "yahoo",
     "date": "2026-12-25",
     "currency": "USD",
-    "fetched_at": "2026-12-27 18:07"
+    "fetched_at": "2026-12-28 00:56"
    },
    "GOOGL": {
     "ticker": "GOOGL",
@@ -246,7 +246,7 @@
     "source": "yahoo",
     "date": "2026-12-25",
     "currency": "USD",
-    "fetched_at": "2026-12-27 18:07"
+    "fetched_at": "2026-12-28 00:56"
    },
    "KO": {
     "ticker": "KO",
@@ -259,7 +259,7 @@
     "source": "yahoo",
     "date": "2026-12-25",
     "currency": "USD",
-    "fetched_at": "2026-12-27 18:07"
+    "fetched_at": "2026-12-28 00:56"
    },
    "BND": {
     "ticker": "BND",
@@ -272,7 +272,7 @@
     "source": "yahoo",
     "date": "2026-12-25",
     "currency": "USD",
-    "fetched_at": "2026-12-27 18:07"
+    "fetched_at": "2026-12-28 00:56"
    },
    "VTIP": {
     "ticker": "VTIP",
@@ -285,7 +285,7 @@
     "source": "yahoo",
     "date": "2026-12-25",
     "currency": "USD",
-    "fetched_at": "2026-12-27 18:07"
+    "fetched_at": "2026-12-28 00:56"
    },
    "META": {
     "ticker": "META",
@@ -298,7 +298,7 @@
     "source": "yahoo",
     "date": "2026-12-25",
     "currency": "USD",
-    "fetched_at": "2026-12-27 18:07"
+    "fetched_at": "2026-12-28 00:56"
    },
    "VOO": {
     "ticker": "VOO",
@@ -311,7 +311,7 @@
     "source": "yahoo",
     "date": "2026-12-25",
     "currency": "USD",
-    "fetched_at": "2026-12-27 18:07"
+    "fetched_at": "2026-12-28 00:56"
    },
    "MSFT": {
     "ticker": "MSFT",
@@ -324,7 +324,7 @@
     "source": "yahoo",
     "date": "2026-12-25",
     "currency": "USD",
-    "fetched_at": "2026-12-27 18:07"
+    "fetched_at": "2026-12-28 00:56"
    },
    "AAL": {
     "ticker": "AAL",
@@ -337,7 +337,7 @@
     "source": "yahoo",
     "date": "2026-12-25",
     "currency": "USD",
-    "fetched_at": "2026-12-27 18:07"
+    "fetched_at": "2026-12-28 00:56"
    },
    "TLT": {
     "ticker": "TLT",
@@ -350,7 +350,7 @@
     "source": "yahoo",
     "date": "2026-12-25",
     "currency": "USD",
-    "fetched_at": "2026-12-27 18:07"
+    "fetched_at": "2026-12-28 00:56"
    },
    "NVO": {
     "ticker": "NVO",
@@ -363,7 +363,7 @@
     "source": "yahoo",
     "date": "2026-12-25",
     "currency": "USD",
-    "fetched_at": "2026-12-27 18:07"
+    "fetched_at": "2026-12-28 00:56"
    },
    "AMD": {
     "ticker": "AMD",
@@ -376,7 +376,7 @@
     "source": "yahoo",
     "date": "2026-12-25",
     "currency": "USD",
-    "fetched_at": "2026-12-27 18:07"
+    "fetched_at": "2026-12-28 00:56"
    },
    "MSTR": {
     "ticker": "MSTR",
@@ -389,7 +389,7 @@
     "source": "yahoo",
     "date": "2026-12-25",
     "currency": "USD",
-    "fetched_at": "2026-12-27 18:07"
+    "fetched_at": "2026-12-28 00:56"
    },
    "AAOI": {
     "ticker": "AAOI",
@@ -402,7 +402,7 @@
     "source": "yahoo",
     "date": "2026-12-25",
     "currency": "USD",
-    "fetched_at": "2026-12-27 18:07"
+    "fetched_at": "2026-12-28 00:56"
    },
    "TSLA": {
     "ticker": "TSLA",
@@ -415,7 +415,7 @@
     "source": "yahoo",
     "date": "2026-12-25",
     "currency": "USD",
-    "fetched_at": "2026-12-27 18:07"
+    "fetched_at": "2026-12-28 00:56"
    },
    "CRCL": {
     "ticker": "CRCL",
@@ -428,7 +428,7 @@
     "source": "yahoo",
     "date": "2026-12-25",
     "currency": "USD",
-    "fetched_at": "2026-12-27 18:07"
+    "fetched_at": "2026-12-28 00:56"
    },
    "XLU": {
     "ticker": "XLU",
@@ -441,7 +441,7 @@
     "source": "yahoo",
     "date": "2026-12-25",
     "currency": "USD",
-    "fetched_at": "2026-12-27 18:07"
+    "fetched_at": "2026-12-28 00:56"
    },
    "SPCX": {
     "ticker": "SPCX",
@@ -454,13 +454,13 @@
     "source": "yahoo",
     "date": "2026-12-25",
     "currency": "USD",
-    "fetched_at": "2026-12-27 18:07"
+    "fetched_at": "2026-12-28 00:56"
    }
   }
  },
  "cn": {
-  "updated_at": "12-27 18:07",
-  "fetched_at": "2026-12-27 18:07",
+  "updated_at": "12-28 00:56",
+  "fetched_at": "2026-12-28 00:56",
   "timezone": "Asia/Taipei",
   "stale": false,
   "quotes": {
@@ -476,7 +476,7 @@
     "date": "2026-12-25",
     "currency": "CNY",
     "yahoo": "511010.SS",
-    "fetched_at": "2026-12-27 18:07"
+    "fetched_at": "2026-12-28 00:56"
    },
    "512690": {
     "ticker": "512690",
@@ -490,7 +490,7 @@
     "date": "2026-12-25",
     "currency": "CNY",
     "yahoo": "512690.SS",
-    "fetched_at": "2026-12-27 18:07"
+    "fetched_at": "2026-12-28 00:56"
    },
    "513170": {
     "ticker": "513170",
@@ -504,7 +504,7 @@
     "date": "2026-12-25",
     "currency": "CNY",
     "yahoo": "513170.SS",
-    "fetched_at": "2026-12-27 18:07"
+    "fetched_at": "2026-12-28 00:56"
    },
    "513500": {
     "ticker": "513500",
@@ -518,7 +518,7 @@
     "date": "2026-12-25",
     "currency": "CNY",
     "yahoo": "513500.SS",
-    "fetched_at": "2026-12-27 18:07"
+    "fetched_at": "2026-12-28 00:56"
    },
    "515030": {
     "ticker": "515030",
@@ -532,7 +532,7 @@
     "date": "2026-12-25",
     "currency": "CNY",
     "yahoo": "515030.SS",
-    "fetched_at": "2026-12-27 18:07"
+    "fetched_at": "2026-12-28 00:56"
    },
    "515700": {
     "ticker": "515700",
@@ -546,7 +546,7 @@
     "date": "2026-12-25",
     "currency": "CNY",
     "yahoo": "515700.SS",
-    "fetched_at": "2026-12-27 18:07"
+    "fetched_at": "2026-12-28 00:56"
    },
    "516770": {
     "ticker": "516770",
@@ -560,7 +560,7 @@
     "date": "2026-12-25",
     "currency": "CNY",
     "yahoo": "516770.SS",
-    "fetched_at": "2026-12-27 18:07"
+    "fetched_at": "2026-12-28 00:56"
    },
    "517090": {
     "ticker": "517090",
@@ -574,7 +574,7 @@
     "date": "2026-12-25",
     "currency": "CNY",
     "yahoo": "517090.SS",
-    "fetched_at": "2026-12-27 18:07"
+    "fetched_at": "2026-12-28 00:56"
    },
    "563020": {
     "ticker": "563020",
@@ -588,7 +588,7 @@
     "date": "2026-12-25",
     "currency": "CNY",
     "yahoo": "563020.SS",
-    "fetched_at": "2026-12-27 18:07"
+    "fetched_at": "2026-12-28 00:56"
    },
    "600715": {
     "ticker": "600715",
@@ -602,7 +602,7 @@
     "date": "2026-12-25",
     "currency": "CNY",
     "yahoo": "600715.SS",
-    "fetched_at": "2026-12-27 18:07"
+    "fetched_at": "2026-12-28 00:56"
    },
    "600941": {
     "ticker": "600941",
@@ -616,7 +616,7 @@
     "date": "2026-12-25",
     "currency": "CNY",
     "yahoo": "600941.SS",
-    "fetched_at": "2026-12-27 18:07"
+    "fetched_at": "2026-12-28 00:56"
    },
    "601728": {
     "ticker": "601728",
@@ -630,7 +630,7 @@
     "date": "2026-12-25",
     "currency": "CNY",
     "yahoo": "601728.SS",
-    "fetched_at": "2026-12-27 18:07"
+    "fetched_at": "2026-12-28 00:56"
    },
    "603568": {
     "ticker": "603568",
@@ -644,7 +644,7 @@
     "date": "2026-12-25",
     "currency": "CNY",
     "yahoo": "603568.SS",
-    "fetched_at": "2026-12-27 18:07"
+    "fetched_at": "2026-12-28 00:56"
    },
    "688378": {
     "ticker": "688378",
@@ -658,7 +658,7 @@
     "date": "2026-12-25",
     "currency": "CNY",
     "yahoo": "688378.SS",
-    "fetched_at": "2026-12-27 18:07"
+    "fetched_at": "2026-12-28 00:56"
    },
    "159612": {
     "ticker": "159612",
@@ -672,7 +672,7 @@
     "date": "2026-12-25",
     "currency": "CNY",
     "yahoo": "159612.SZ",
-    "fetched_at": "2026-12-27 18:07"
+    "fetched_at": "2026-12-28 00:56"
    },
    "159655": {
     "ticker": "159655",
@@ -686,7 +686,7 @@
     "date": "2026-12-25",
     "currency": "CNY",
     "yahoo": "159655.SZ",
-    "fetched_at": "2026-12-27 18:07"
+    "fetched_at": "2026-12-28 00:56"
    },
    "159659": {
     "ticker": "159659",
@@ -700,7 +700,7 @@
     "date": "2026-12-25",
     "currency": "CNY",
     "yahoo": "159659.SZ",
-    "fetched_at": "2026-12-27 18:07"
+    "fetched_at": "2026-12-28 00:56"
    },
    "159757": {
     "ticker": "159757",
@@ -714,7 +714,7 @@
     "date": "2026-12-25",
     "currency": "CNY",
     "yahoo": "159757.SZ",
-    "fetched_at": "2026-12-27 18:07"
+    "fetched_at": "2026-12-28 00:56"
    },
    "159834": {
     "ticker": "159834",
@@ -728,7 +728,7 @@
     "date": "2026-12-25",
     "currency": "CNY",
     "yahoo": "159834.SZ",
-    "fetched_at": "2026-12-27 18:07"
+    "fetched_at": "2026-12-28 00:56"
    }
   }
  },
@@ -737,51 +737,51 @@
    "ok": true,
    "pair": "USD/TWD",
    "rate": 32.983,
-   "updated_at": "12-27 18:07",
+   "updated_at": "12-28 00:56",
    "timezone": "Asia/Taipei",
    "source": "yahoo",
    "stale": false,
-   "fetched_at": "2026-12-27 18:07"
+   "fetched_at": "2026-12-28 00:56"
   },
   "CNY/TWD": {
    "ok": true,
    "pair": "CNY/TWD",
    "rate": 4.944,
-   "updated_at": "12-27 18:07",
+   "updated_at": "12-28 00:56",
    "timezone": "Asia/Taipei",
    "source": "yahoo",
    "stale": false,
-   "fetched_at": "2026-12-27 18:07"
+   "fetched_at": "2026-12-28 00:56"
   },
   "JPY/TWD": {
    "ok": true,
    "pair": "JPY/TWD",
    "rate": 0.2015,
-   "updated_at": "12-27 18:07",
+   "updated_at": "12-28 00:56",
    "timezone": "Asia/Taipei",
    "source": "yahoo",
    "stale": false,
-   "fetched_at": "2026-12-27 18:07"
+   "fetched_at": "2026-12-28 00:56"
   },
   "HKD/TWD": {
    "ok": true,
    "pair": "HKD/TWD",
    "rate": 4.214,
-   "updated_at": "12-27 18:07",
+   "updated_at": "12-28 00:56",
    "timezone": "Asia/Taipei",
    "source": "yahoo",
    "stale": false,
-   "fetched_at": "2026-12-27 18:07"
+   "fetched_at": "2026-12-28 00:56"
   },
   "AUD/TWD": {
    "ok": true,
    "pair": "AUD/TWD",
    "rate": 21.499,
-   "updated_at": "12-27 18:07",
+   "updated_at": "12-28 00:56",
    "timezone": "Asia/Taipei",
    "source": "yahoo",
    "stale": false,
-   "fetched_at": "2026-12-27 18:07"
+   "fetched_at": "2026-12-28 00:56"
   }
  },
  "status": {
@@ -790,10 +790,7 @@
    "ok": 15,
    "fresh": 15,
    "stale": [],
-   "missing": [],
-   "errors": [
-    "mis URLError"
-   ]
+   "missing": []
   },
   "us": {
    "requested": 20,
