@@ -3,7 +3,7 @@
  "timezone": "Asia/Taipei",
  "currency": "TWD",
  "note": "每天台灣時間一筆。同一天重跑只更新當天，較早的日期保留為那天最後一筆。沒有快照的日期不補、不估歷史股價。欄位裡標成估計或沿用舊餘額的現金，金額仍在合計裡，頁面會分開標出來。",
- "updated_at": "2026-12-31 01:59",
+ "updated_at": "2026-12-31 07:20",
  "days": [
   {
    "date": "2026-12-13",
@@ -21587,18 +21587,18 @@
   },
   {
    "date": "2026-12-31",
-   "as_of": "2026-12-31 01:59",
+   "as_of": "2026-12-31 07:20",
    "timezone": "Asia/Taipei",
    "origin": "quote_snapshot",
    "fx": {
-    "USD": 33.047,
-    "CNY": 4.9645,
-    "JPY": 0.2013,
-    "HKD": 4.2205,
-    "AUD": 21.372,
+    "USD": 33.06,
+    "CNY": 4.9644,
+    "JPY": 0.2014,
+    "HKD": 4.2213,
+    "AUD": 21.371,
     "TWD": 1.0
    },
-   "total_twd": 25267044.78,
+   "total_twd": 25269706.33,
    "complete": true,
    "gaps": [],
    "quote_stale": [],
@@ -21612,11 +21612,11 @@
      "qty": 5699.49,
      "price": 1.0,
      "ccy": "USD",
-     "fx": 33.047,
+     "fx": 33.06,
      "status": "stale",
      "flag": "stale_balance",
      "note": "資料日 2026-12-01，不是今日餘額，先沿用。",
-     "twd": 188351.05
+     "twd": 188425.14
     },
     {
      "k": "cash:firstrade",
@@ -21627,11 +21627,11 @@
      "qty": 3683.19,
      "price": 1.0,
      "ccy": "USD",
-     "fx": 33.047,
+     "fx": 33.06,
      "status": "estimated",
      "flag": "approx",
      "note": "10/31 對帳單現金扣掉推算的 11 月 VOO 2 股買進約 1,332.91；11 月其他進出未計。 對帳單日 2026-10-31。",
-     "twd": 121718.38
+     "twd": 121766.26
     },
     {
      "k": "cash:native:cmb-cny-cash",
@@ -21642,11 +21642,11 @@
      "qty": 24606.51,
      "price": 1.0,
      "ccy": "CNY",
-     "fx": 4.9645,
+     "fx": 4.9644,
      "status": "stale",
      "flag": "stale_balance",
      "note": "金額基準日 2026-12-03，之後的進出沒有改檔，先沿用這筆餘額。",
-     "twd": 122159.02
+     "twd": 122156.56
     },
     {
      "k": "cash:native:cmb-cny-repo-204091",
@@ -21657,11 +21657,11 @@
      "qty": 1350000.0,
      "price": 1.0,
      "ccy": "CNY",
-     "fx": 4.9645,
+     "fx": 4.9644,
      "status": "stale",
      "flag": "stale_balance",
      "note": "金額基準日 2026-12-03，之後的進出沒有改檔，先沿用這筆餘額。",
-     "twd": 6702075.0
+     "twd": 6701940.0
     },
     {
      "k": "cash:native:fe-usd-demand",
@@ -21672,11 +21672,11 @@
      "qty": 116801.09,
      "price": 1.0,
      "ccy": "USD",
-     "fx": 33.047,
+     "fx": 33.06,
      "status": "stale",
      "flag": "stale_balance",
      "note": "金額基準日 2026-12-03，之後的進出沒有改檔，先沿用這筆餘額。",
-     "twd": 3859925.62
+     "twd": 3861444.04
     },
     {
      "k": "cash:native:fe-usd-td-7",
@@ -21687,11 +21687,11 @@
      "qty": 26202.35,
      "price": 1.0,
      "ccy": "USD",
-     "fx": 33.047,
+     "fx": 33.06,
      "status": "stale",
      "flag": "stale_balance",
      "note": "金額基準日 2026-12-03，之後的進出沒有改檔，先沿用這筆餘額。",
-     "twd": 865909.06
+     "twd": 866249.69
     },
     {
      "k": "cash:native:fubon-cny-cd-2026-11-a",
@@ -21702,11 +21702,11 @@
      "qty": 200000.0,
      "price": 1.0,
      "ccy": "CNY",
-     "fx": 4.9645,
+     "fx": 4.9644,
      "status": "stale",
      "flag": "stale_balance",
      "note": "金額基準日 2026-12-03，之後的進出沒有改檔，先沿用這筆餘額。",
-     "twd": 992900.0
+     "twd": 992880.0
     },
     {
      "k": "cash:native:fubon-cny-cd-2026-11-b",
@@ -21717,11 +21717,11 @@
      "qty": 200000.0,
      "price": 1.0,
      "ccy": "CNY",
-     "fx": 4.9645,
+     "fx": 4.9644,
      "status": "stale",
      "flag": "stale_balance",
      "note": "金額基準日 2026-12-03，之後的進出沒有改檔，先沿用這筆餘額。",
-     "twd": 992900.0
+     "twd": 992880.0
     },
     {
      "k": "cash:native:fubon-cny-demand",
@@ -21732,11 +21732,11 @@
      "qty": 416842.07,
      "price": 1.0,
      "ccy": "CNY",
-     "fx": 4.9645,
+     "fx": 4.9644,
      "status": "stale",
      "flag": "stale_balance",
      "note": "金額基準日 2026-12-03，之後的進出沒有改檔，先沿用這筆餘額。",
-     "twd": 2069412.46
+     "twd": 2069370.77
     },
     {
      "k": "cash:native:fubon-cny-structured-20265146",
@@ -21747,11 +21747,11 @@
      "qty": 150000.0,
      "price": 1.0,
      "ccy": "CNY",
-     "fx": 4.9645,
+     "fx": 4.9644,
      "status": "stale",
      "flag": "stale_balance",
      "note": "金額基準日 2026-12-03，之後的進出沒有改檔，先沿用這筆餘額。",
-     "twd": 744675.0
+     "twd": 744660.0
     },
     {
      "k": "cash:native:fubon-cny-structured-20265196",
@@ -21762,11 +21762,11 @@
      "qty": 280000.0,
      "price": 1.0,
      "ccy": "CNY",
-     "fx": 4.9645,
+     "fx": 4.9644,
      "status": "stale",
      "flag": "stale_balance",
      "note": "金額基準日 2026-12-03，之後的進出沒有改檔，先沿用這筆餘額。",
-     "twd": 1390060.0
+     "twd": 1390032.0
     },
     {
      "k": "cash:native:fubon-cny-structured-260025",
@@ -21777,11 +21777,11 @@
      "qty": 400000.0,
      "price": 1.0,
      "ccy": "CNY",
-     "fx": 4.9645,
+     "fx": 4.9644,
      "status": "estimated",
      "flag": "matured",
      "note": "已到期且待核對，餘額沒有改記。本金仍估在合計裡，避免被看成提款。 金額基準日 2026-12-03。",
-     "twd": 1985800.0
+     "twd": 1985760.0
     },
     {
      "k": "cash:native:fubon-cny-td-200",
@@ -21792,11 +21792,11 @@
      "qty": 200000.0,
      "price": 1.0,
      "ccy": "CNY",
-     "fx": 4.9645,
+     "fx": 4.9644,
      "status": "stale",
      "flag": "stale_balance",
      "note": "金額基準日 2026-12-03，之後的進出沒有改檔，先沿用這筆餘額。",
-     "twd": 992900.0
+     "twd": 992880.0
     },
     {
      "k": "cash:native:fubon-cny-td-295",
@@ -21807,11 +21807,11 @@
      "qty": 200000.0,
      "price": 1.0,
      "ccy": "CNY",
-     "fx": 4.9645,
+     "fx": 4.9644,
      "status": "stale",
      "flag": "stale_balance",
      "note": "金額基準日 2026-12-03，之後的進出沒有改檔，先沿用這筆餘額。",
-     "twd": 992900.0
+     "twd": 992880.0
     },
     {
      "k": "cn:159612",
@@ -21822,11 +21822,11 @@
      "qty": 3100.0,
      "price": 2.018,
      "ccy": "CNY",
-     "fx": 4.9645,
+     "fx": 4.9644,
      "status": "included",
      "flag": "",
      "note": "",
-     "twd": 31056.92
+     "twd": 31056.29
     },
     {
      "k": "cn:159655",
@@ -21837,11 +21837,11 @@
      "qty": 100.0,
      "price": 1.951,
      "ccy": "CNY",
-     "fx": 4.9645,
+     "fx": 4.9644,
      "status": "included",
      "flag": "",
      "note": "",
-     "twd": 968.57
+     "twd": 968.55
     },
     {
      "k": "cn:159659",
@@ -21852,11 +21852,11 @@
      "qty": 800.0,
      "price": 2.35,
      "ccy": "CNY",
-     "fx": 4.9645,
+     "fx": 4.9644,
      "status": "included",
      "flag": "",
      "note": "",
-     "twd": 9333.26
+     "twd": 9333.07
     },
     {
      "k": "cn:159757",
@@ -21867,11 +21867,11 @@
      "qty": 1400.0,
      "price": 0.582,
      "ccy": "CNY",
-     "fx": 4.9645,
+     "fx": 4.9644,
      "status": "included",
      "flag": "",
      "note": "",
-     "twd": 4045.07
+     "twd": 4044.99
     },
     {
      "k": "cn:159834",
@@ -21882,11 +21882,11 @@
      "qty": 5500.0,
      "price": 7.611,
      "ccy": "CNY",
-     "fx": 4.9645,
+     "fx": 4.9644,
      "status": "included",
      "flag": "",
      "note": "",
-     "twd": 207816.45
+     "twd": 207812.27
     },
     {
      "k": "cn:511010",
@@ -21897,11 +21897,11 @@
      "qty": 100.0,
      "price": 140.905,
      "ccy": "CNY",
-     "fx": 4.9645,
+     "fx": 4.9644,
      "status": "included",
      "flag": "",
      "note": "",
-     "twd": 69952.29
+     "twd": 69950.88
     },
     {
      "k": "cn:512690",
@@ -21912,11 +21912,11 @@
      "qty": 5300.0,
      "price": 0.479,
      "ccy": "CNY",
-     "fx": 4.9645,
+     "fx": 4.9644,
      "status": "included",
      "flag": "",
      "note": "",
-     "twd": 12603.38
+     "twd": 12603.12
     },
     {
      "k": "cn:513170",
@@ -21927,11 +21927,11 @@
      "qty": 1000.0,
      "price": 1.525,
      "ccy": "CNY",
-     "fx": 4.9645,
+     "fx": 4.9644,
      "status": "included",
      "flag": "",
      "note": "",
-     "twd": 7570.86
+     "twd": 7570.71
     },
     {
      "k": "cn:513500",
@@ -21942,11 +21942,11 @@
      "qty": 10000.0,
      "price": 2.581,
      "ccy": "CNY",
-     "fx": 4.9645,
+     "fx": 4.9644,
      "status": "included",
      "flag": "",
      "note": "",
-     "twd": 128133.75
+     "twd": 128131.16
     },
     {
      "k": "cn:515030",
@@ -21957,11 +21957,11 @@
      "qty": 1100.0,
      "price": 1.233,
      "ccy": "CNY",
-     "fx": 4.9645,
+     "fx": 4.9644,
      "status": "included",
      "flag": "",
      "note": "",
-     "twd": 6733.35
+     "twd": 6733.22
     },
     {
      "k": "cn:515700",
@@ -21972,11 +21972,11 @@
      "qty": 1600.0,
      "price": 1.648,
      "ccy": "CNY",
-     "fx": 4.9645,
+     "fx": 4.9644,
      "status": "included",
      "flag": "",
      "note": "",
-     "twd": 13090.39
+     "twd": 13090.13
     },
     {
      "k": "cn:516770",
@@ -21987,11 +21987,11 @@
      "qty": 1100.0,
      "price": 0.939,
      "ccy": "CNY",
-     "fx": 4.9645,
+     "fx": 4.9644,
      "status": "included",
      "flag": "",
      "note": "",
-     "twd": 5127.83
+     "twd": 5127.73
     },
     {
      "k": "cn:563020",
@@ -22002,11 +22002,11 @@
      "qty": 54500.0,
      "price": 1.236,
      "ccy": "CNY",
-     "fx": 4.9645,
+     "fx": 4.9644,
      "status": "included",
      "flag": "",
      "note": "",
-     "twd": 334418.65
+     "twd": 334411.91
     },
     {
      "k": "cn:600715",
@@ -22017,11 +22017,11 @@
      "qty": 100.0,
      "price": 1.48,
      "ccy": "CNY",
-     "fx": 4.9645,
+     "fx": 4.9644,
      "status": "included",
      "flag": "",
      "note": "",
-     "twd": 734.75
+     "twd": 734.73
     },
     {
      "k": "cn:600941",
@@ -22032,11 +22032,11 @@
      "qty": 100.0,
      "price": 106.86,
      "ccy": "CNY",
-     "fx": 4.9645,
+     "fx": 4.9644,
      "status": "included",
      "flag": "",
      "note": "",
-     "twd": 53050.65
+     "twd": 53049.58
     },
     {
      "k": "cn:601728",
@@ -22047,11 +22047,11 @@
      "qty": 100.0,
      "price": 7.25,
      "ccy": "CNY",
-     "fx": 4.9645,
+     "fx": 4.9644,
      "status": "included",
      "flag": "",
      "note": "",
-     "twd": 3599.26
+     "twd": 3599.19
     },
     {
      "k": "cn:603568",
@@ -22062,11 +22062,11 @@
      "qty": 120.0,
      "price": 13.25,
      "ccy": "CNY",
-     "fx": 4.9645,
+     "fx": 4.9644,
      "status": "included",
      "flag": "",
      "note": "",
-     "twd": 7893.56
+     "twd": 7893.4
     },
     {
      "k": "cn:688378",
@@ -22077,11 +22077,11 @@
      "qty": 800.0,
      "price": 35.3,
      "ccy": "CNY",
-     "fx": 4.9645,
+     "fx": 4.9644,
      "status": "included",
      "flag": "",
      "note": "",
-     "twd": 140197.48
+     "twd": 140194.66
     },
     {
      "k": "etoro:AAPL",
@@ -22090,13 +22090,13 @@
      "ticker": "AAPL",
      "name": "Apple",
      "qty": 1.000093,
-     "price": 338.91,
+     "price": 339.98,
      "ccy": "USD",
-     "fx": 33.047,
+     "fx": 33.06,
      "status": "included",
      "flag": "",
      "note": "",
-     "twd": 11201.0
+     "twd": 11240.78
     },
     {
      "k": "tw:0050",
@@ -22330,13 +22330,13 @@
      "ticker": "AAL",
      "name": "American Airlines",
      "qty": 5.0,
-     "price": 12.34,
+     "price": 12.37,
      "ccy": "USD",
-     "fx": 33.047,
+     "fx": 33.06,
      "status": "included",
      "flag": "",
      "note": "",
-     "twd": 2039.0
+     "twd": 2044.76
     },
     {
      "k": "us:AAOI",
@@ -22345,13 +22345,13 @@
      "ticker": "AAOI",
      "name": "Applied Optoelectronics",
      "qty": 2.0,
-     "price": 29.655,
+     "price": 30.1,
      "ccy": "USD",
-     "fx": 33.047,
+     "fx": 33.06,
      "status": "included",
      "flag": "",
      "note": "",
-     "twd": 1960.02
+     "twd": 1990.21
     },
     {
      "k": "us:AAPL",
@@ -22360,13 +22360,13 @@
      "ticker": "AAPL",
      "name": "Apple",
      "qty": 5.0,
-     "price": 338.91,
+     "price": 339.98,
      "ccy": "USD",
-     "fx": 33.047,
+     "fx": 33.06,
      "status": "included",
      "flag": "",
      "note": "",
-     "twd": 55999.79
+     "twd": 56198.69
     },
     {
      "k": "us:AMD",
@@ -22375,13 +22375,13 @@
      "ticker": "AMD",
      "name": "Advanced Micro Devices 超微",
      "qty": 1.0,
-     "price": 473.13,
+     "price": 473.05,
      "ccy": "USD",
-     "fx": 33.047,
+     "fx": 33.06,
      "status": "included",
      "flag": "",
      "note": "",
-     "twd": 15635.53
+     "twd": 15639.03
     },
     {
      "k": "us:BA",
@@ -22390,13 +22390,13 @@
      "ticker": "BA",
      "name": "Boeing 波音",
      "qty": 1.0,
-     "price": 160.16,
+     "price": 160.59,
      "ccy": "USD",
-     "fx": 33.047,
+     "fx": 33.06,
      "status": "included",
      "flag": "",
      "note": "",
-     "twd": 5292.81
+     "twd": 5309.11
     },
     {
      "k": "us:BND",
@@ -22405,13 +22405,13 @@
      "ticker": "BND",
      "name": "Vanguard Total Bond Market",
      "qty": 24.0,
-     "price": 70.645,
+     "price": 70.65,
      "ccy": "USD",
-     "fx": 33.047,
+     "fx": 33.06,
      "status": "included",
      "flag": "",
      "note": "",
-     "twd": 56030.53
+     "twd": 56056.54
     },
     {
      "k": "us:BRK.B",
@@ -22420,13 +22420,13 @@
      "ticker": "BRK.B",
      "name": "Berkshire Hathaway B 波克夏",
      "qty": 3.0,
-     "price": 591.2,
+     "price": 591.36,
      "ccy": "USD",
-     "fx": 33.047,
+     "fx": 33.06,
      "status": "included",
      "flag": "",
      "note": "",
-     "twd": 58612.16
+     "twd": 58651.08
     },
     {
      "k": "us:CRCL",
@@ -22435,13 +22435,13 @@
      "ticker": "CRCL",
      "name": "Circle Internet",
      "qty": 1.0,
-     "price": 43.32,
+     "price": 43.38,
      "ccy": "USD",
-     "fx": 33.047,
+     "fx": 33.06,
      "status": "included",
      "flag": "",
      "note": "",
-     "twd": 1431.6
+     "twd": 1434.14
     },
     {
      "k": "us:GOOGL",
@@ -22450,13 +22450,13 @@
      "ticker": "GOOGL",
      "name": "Alphabet A",
      "qty": 1.0,
-     "price": 281.3,
+     "price": 282.05,
      "ccy": "USD",
-     "fx": 33.047,
+     "fx": 33.06,
      "status": "included",
      "flag": "",
      "note": "",
-     "twd": 9296.12
+     "twd": 9324.57
     },
     {
      "k": "us:KO",
@@ -22465,13 +22465,13 @@
      "ticker": "KO",
      "name": "Coca-Cola 可口可樂",
      "qty": 2.0,
-     "price": 94.15,
+     "price": 94.11,
      "ccy": "USD",
-     "fx": 33.047,
+     "fx": 33.06,
      "status": "included",
      "flag": "",
      "note": "",
-     "twd": 6222.75
+     "twd": 6222.55
     },
     {
      "k": "us:META",
@@ -22480,13 +22480,13 @@
      "ticker": "META",
      "name": "Meta Platforms",
      "qty": 1.0,
-     "price": 704.065,
+     "price": 705.19,
      "ccy": "USD",
-     "fx": 33.047,
+     "fx": 33.06,
      "status": "included",
      "flag": "",
      "note": "",
-     "twd": 23267.24
+     "twd": 23313.58
     },
     {
      "k": "us:MSFT",
@@ -22495,13 +22495,13 @@
      "ticker": "MSFT",
      "name": "Microsoft 微軟",
      "qty": 1.0,
-     "price": 460.54,
+     "price": 462.17,
      "ccy": "USD",
-     "fx": 33.047,
+     "fx": 33.06,
      "status": "included",
      "flag": "",
      "note": "",
-     "twd": 15219.47
+     "twd": 15279.34
     },
     {
      "k": "us:MSTR",
@@ -22510,13 +22510,13 @@
      "ticker": "MSTR",
      "name": "Strategy (MicroStrategy)",
      "qty": 1.0,
-     "price": 62.296,
+     "price": 62.42,
      "ccy": "USD",
-     "fx": 33.047,
+     "fx": 33.06,
      "status": "included",
      "flag": "",
      "note": "",
-     "twd": 2058.7
+     "twd": 2063.61
     },
     {
      "k": "us:NVO",
@@ -22525,13 +22525,13 @@
      "ticker": "NVO",
      "name": "Novo Nordisk ADR 諾和諾德",
      "qty": 6.0,
-     "price": 39.815,
+     "price": 39.83,
      "ccy": "USD",
-     "fx": 33.047,
+     "fx": 33.06,
      "status": "included",
      "flag": "",
      "note": "",
-     "twd": 7894.6
+     "twd": 7900.68
     },
     {
      "k": "us:SPCX",
@@ -22540,13 +22540,13 @@
      "ticker": "SPCX",
      "name": "SpaceX (SPCX)",
      "qty": 1.0,
-     "price": 149.25,
+     "price": 151.0,
      "ccy": "USD",
-     "fx": 33.047,
+     "fx": 33.06,
      "status": "included",
      "flag": "",
      "note": "",
-     "twd": 4932.26
+     "twd": 4992.06
     },
     {
      "k": "us:TLT",
@@ -22555,13 +22555,13 @@
      "ticker": "TLT",
      "name": "iShares 20+ Year Treasury",
      "qty": 36.0,
-     "price": 79.25,
+     "price": 79.17,
      "ccy": "USD",
-     "fx": 33.047,
+     "fx": 33.06,
      "status": "included",
      "flag": "",
      "note": "",
-     "twd": 94283.09
+     "twd": 94224.97
     },
     {
      "k": "us:TSLA",
@@ -22570,13 +22570,13 @@
      "ticker": "TSLA",
      "name": "Tesla 特斯拉",
      "qty": 4.0,
-     "price": 383.54,
+     "price": 387.54,
      "ccy": "USD",
-     "fx": 33.047,
+     "fx": 33.06,
      "status": "included",
      "flag": "",
      "note": "",
-     "twd": 50699.39
+     "twd": 51248.29
     },
     {
      "k": "us:VOO",
@@ -22585,13 +22585,13 @@
      "ticker": "VOO",
      "name": "Vanguard S&P 500 ETF",
      "qty": 12.0,
-     "price": 671.16,
+     "price": 670.86,
      "ccy": "USD",
-     "fx": 33.047,
+     "fx": 33.06,
      "status": "included",
      "flag": "",
      "note": "",
-     "twd": 266157.89
+     "twd": 266143.58
     },
     {
      "k": "us:VTIP",
@@ -22602,11 +22602,11 @@
      "qty": 5.0,
      "price": 48.01,
      "ccy": "USD",
-     "fx": 33.047,
+     "fx": 33.06,
      "status": "included",
      "flag": "",
      "note": "",
-     "twd": 7932.93
+     "twd": 7936.05
     },
     {
      "k": "us:XLU",
@@ -22615,13 +22615,13 @@
      "ticker": "XLU",
      "name": "Utilities Select Sector SPDR",
      "qty": 2.0,
-     "price": 43.065,
+     "price": 43.0,
      "ccy": "USD",
-     "fx": 33.047,
+     "fx": 33.06,
      "status": "included",
      "flag": "",
      "note": "",
-     "twd": 2846.34
+     "twd": 2843.16
     }
    ],
    "omitted": [
@@ -24509,26 +24509,37 @@
   {
    "date": "2026-12-31",
    "prev_date": "2026-12-30",
-   "as_of": "2026-12-31 01:59",
+   "as_of": "2026-12-31 07:20",
    "prev_as_of": "2026-12-30 18:37",
-   "total_twd": 25267044.78,
+   "total_twd": 25269706.33,
    "prev_total_twd": 25293787.22,
-   "change_twd": -26742.44,
-   "change_pct": -0.001057,
-   "price_twd": -4853.33,
-   "fx_twd": -21889.1,
-   "flow_twd": -0.01,
+   "change_twd": -24080.89,
+   "change_pct": -0.000952,
+   "price_twd": -4084.27,
+   "fx_twd": -19996.57,
+   "flow_twd": -0.05,
    "gap_twd": 0.0,
-   "rounding_twd": -0.01,
-   "movers_up": [],
+   "rounding_twd": -0.05,
+   "movers_up": [
+    {
+     "ticker": "TSLA",
+     "name": "Tesla 特斯拉",
+     "market": "美股",
+     "twd": 407.19,
+     "price_twd": 436.64,
+     "fx_twd": -29.45,
+     "flow_twd": 0.0,
+     "driver": "股價"
+    }
+   ],
    "movers_down": [
     {
      "ticker": "VOO",
      "name": "Vanguard S&P 500 ETF",
      "market": "美股",
-     "twd": -2524.3,
-     "price_twd": -2266.57,
-     "fx_twd": -257.73,
+     "twd": -2538.61,
+     "price_twd": -2385.66,
+     "fx_twd": -152.96,
      "flow_twd": 0.0,
      "driver": "股價"
     },
@@ -24536,9 +24547,9 @@
      "ticker": "AAPL",
      "name": "Apple",
      "market": "美股",
-     "twd": -796.85,
-     "price_twd": -742.62,
-     "fx_twd": -54.23,
+     "twd": -597.95,
+     "price_twd": -565.65,
+     "fx_twd": -32.3,
      "flow_twd": 0.0,
      "driver": "股價"
     },
@@ -24546,9 +24557,9 @@
      "ticker": "META",
      "name": "Meta Platforms",
      "market": "美股",
-     "twd": -618.12,
-     "price_twd": -595.59,
-     "fx_twd": -22.53,
+     "twd": -571.77,
+     "price_twd": -558.37,
+     "fx_twd": -13.4,
      "flow_twd": 0.0,
      "driver": "股價"
     },
@@ -24556,9 +24567,9 @@
      "ticker": "TLT",
      "name": "iShares 20+ Year Treasury",
      "market": "美股",
-     "twd": -329.46,
-     "price_twd": -238.17,
-     "fx_twd": -91.3,
+     "twd": -387.59,
+     "price_twd": -333.44,
+     "fx_twd": -54.15,
      "flow_twd": 0.0,
      "driver": "股價"
     },
@@ -24566,9 +24577,9 @@
      "ticker": "563020",
      "name": "易方達中證紅利低波動ETF",
      "market": "陸股",
-     "twd": -303.13,
+     "twd": -309.87,
      "price_twd": 0.0,
-     "fx_twd": -303.13,
+     "fx_twd": -309.87,
      "flow_twd": 0.0,
      "driver": "匯率"
     }
